@@ -40,7 +40,7 @@ export default function Hero() {
           src="/pictures/hero.jpg"
           alt="Magas-Tátra"
           fill
-          priority
+          loading="eager"
           sizes="100vw"
           className="object-cover object-center opacity-65 select-none"
         />

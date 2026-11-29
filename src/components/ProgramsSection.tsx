@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { 
   Compass, 
   MapPin, 
@@ -8,10 +9,16 @@ import {
   Sparkles, 
   ExternalLink, 
   Users, 
-  Mountain,
-  Snowflake,
-  Ticket,
-  Train
+  Mountain, 
+  Snowflake, 
+  Ticket, 
+  Train, 
+  Play, 
+  Pause,
+  Volume2,
+  VolumeX,
+  Loader2,
+  X 
 } from "lucide-react";
 
 interface Program {
@@ -28,6 +35,11 @@ interface Program {
   routeInfo?: string;
   link?: string;
   linkText?: string;
+  isTicketLink?: boolean;
+  secondaryLink?: string;
+  secondaryLinkText?: string;
+  videoUrl?: string;
+  localVideo?: string;
   logo?: string;
 }
 
@@ -63,7 +75,7 @@ const REGIONS: RegionConfig[] = [
     name: "Csorba-tó (Štrbské Pleso) környéke",
     shortName: "Csorba-tó",
     tag: "Csorba-tó környéke",
-    subtitle: "A Magas-Tátra legmagasabban fekvő tava és síparadicsoma (1346 m). Közvetlen, fűtött panorámás villamossal (TEŽ) elérhető parkolási díj nélkül!",
+    subtitle: "A Magas-Tátra legmagasabban fekvő tava és síparadicsoma (1346 m), az 53 méteres Tatras Tower kilátótorony és a Solisko libegő. Közvetlen panorámás villamossal (TEŽ) elérhető parkolási díj nélkül!",
     borderColor: "border-sky-500/50 hover:border-sky-400/80",
     bgGradient: "bg-gradient-to-b from-sky-500/10 via-slate-900/60 to-slate-950/80 shadow-sky-500/5",
     badgeClass: "bg-sky-400/20 text-sky-300 border-sky-400/40",
@@ -108,7 +120,9 @@ const programs: Program[] = [
     description: "A Tátra legnagyobb téli látványossága! Több száz tonna tiszta jégből faragott világhírű katedrális, monumentális jégszobrok és misztikus fényfestés egy fűtött kupola alatt.",
     tips: "Ótátrafüredről a piros siklóvasúttal (kb. 7 perc) vagy gyalog erdei sétaúton érhető el. A jégdóm belépése ingyenes!",
     link: "https://www.vt.sk/hu/aktivitasok/teli-tevekenysegek/tatrai-jegtemplom",
-    linkText: "Hivatalos jégdóm infók"
+    linkText: "Hivatalos jégdóm infók",
+    videoUrl: "https://www.instagram.com/reel/DRG2r9zE0-B/?knvt=MXRxN29qdXMxd3h2YQ%3D%3D",
+    localVideo: "/videos/hrebienok-ice.mp4",
   },
   {
     id: "hrebienok-lanovka",
@@ -122,7 +136,9 @@ const programs: Program[] = [
     description: "A Magas-Tátra ikonikus, sínen futó zárt panorámakocsija (szlovákul: Pozemná lanovka Starý Smokovec – Hrebienok, vagy egyszerűen Lanovka na Hrebienok / funicular). Ótátrafüredről (Starý Smokovec, 1025 m) kapaszkodik fel a Tarajkára (Hrebienok, 1285 m), leküzdve a 247 méteres szintkülönbséget alig 5-7 perc alatt, kényelmes és akadálymentes hegyi utazást nyújtva.",
     tips: "Fent található a téli Tátrai Jégdóm, a vízesések felé induló sétaút és a 2,5 km-es szánkópálya rajtja. A völgyállomás mellett közvetlenül a Koliba Kamzík, pár percre pedig a nyílt parázson sült ételeiről és élő népzenéjéről ismert Koliba Restaurant Penzión várja a megéhezett túrázókat. A siklójegyeket érdemes online a Gopass felületén előre megvenni.",
     link: "https://gopass.travel/HU/gyalogos-jegyek-stary-smokovec-d2_851",
-    linkText: "Gopass Tarajkai sikló gyalogos jegyek & menetrend"
+    linkText: "Gopass Tarajkai sikló gyalogos jegyek & menetrend",
+    videoUrl: "https://www.instagram.com/reel/CnhJN-avLOV/?knvt=b3F1cmlxOXo0M2xv",
+    localVideo: "/videos/hrebienok-lanovka.mp4",
   },
   {
     id: "hrebienok-sanko",
@@ -136,21 +152,9 @@ const programs: Program[] = [
     description: "Közép-Európa egyik leghosszabb szánkópályája. Nappal és sötétedés után esti kivilágítás mellett is suhanhatunk a havas fenyvesek között.",
     tips: "A sikló alsó állomásánál komplett szánkóbérlés működik (a sikló felviszi a szánkót). Egy fergeteges lesiklás után a siklóállomás tövében a hangulatos Koliba Kamzík rönkfa étteremben forró fokhagymaleves és juhtúrós sztrapacska vár!",
     link: "https://www.vt.sk/hu/aktivitasok/teli-tevekenysegek/szankozas-tarajkan",
-    linkText: "Szánkópálya nyitvatartás & infók"
-  },
-  {
-    id: "tricklandia",
-    title: "Tricklandia – Optikai Illúziók Palotája",
-    region: "smokovec",
-    category: "family",
-    categoryLabel: "Gyerek- & Családi kedvenc",
-    badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-    location: "Ótátrafüred (Starý Smokovec)",
-    duration: "1 - 1,5 óra",
-    description: "Beltéri varázsvilág optikai illúziókkal, tükörlabirintussal, fejjel lefelé fordított szobákkal és szlovák népmesék ihlette 3D festményekkel.",
-    tips: "Tökéletes választás havas vagy hideg időjárás esetén. Előzetes online időpontfoglalás nagyon ajánlott!",
-    link: "https://www.tripadvisor.com/Attraction_Review-g274943-d11629671-Reviews-Tricklandia-Stary_Smokovec_Presov_Region.html",
-    linkText: "TripAdvisor vélemények & infók"
+    linkText: "Szánkópálya nyitvatartás & infók",
+    videoUrl: "https://www.instagram.com/reel/DgQa3rFD_Ax/?dmpr=MTc0aDBsODcyem42bw%3D%3D",
+    localVideo: "/videos/hrebienok-sanko.mp4",
   },
   {
     id: "strbske-pleso",
@@ -164,7 +168,45 @@ const programs: Program[] = [
     description: "A Magas-Tátra legkedveltebb tava. Télen a befagyott tó partján futó sétányról festői kilátás nyílik a Solisko és Kriván hófödte csúcsaira.",
     tips: "A tókerülő séta kényelmes tempóban 1-1,5 óra babakocsival vagy szánkóval is. A legegyszerűbben és legkényelmesebben a TEŽ tátrai hegyi vonattal érhető el parkolási gondok nélkül!",
     link: "https://utazasielmenyek.hu/utazasi-magazin-hirek/uti-beszamolo/2542-teli-kirandulas-a-csorba-tohoz",
-    linkText: "Téli kirándulás a Csorba-tóhoz (beszámoló)"
+    linkText: "Téli kirándulás a Csorba-tóhoz (beszámoló)",
+    videoUrl: "https://www.instagram.com/reel/DgDg4mfhdLC/?cnvx=YWp3M3NwaW0wY3Iy",
+    localVideo: "/videos/strbske-pleso.mp4",
+  },
+  {
+    id: "strbske-pleso-tatras-tower",
+    title: "Tatras Tower – Csorba-tói Kilátótorony (Veža snov, 53 m)",
+    region: "strbske-pleso",
+    category: "family",
+    categoryLabel: "53 m Panoráma Kilátótorony",
+    badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+    location: "Csorba-tó síugrósáncok lába (Areál snov, 1367 m)",
+    duration: "1 - 1,5 óra",
+    description: "A Magas-Tátra egyik legújabb és legkülönlegesebb építészeti látványossága közvetlenül a Csorba-tó síugrósáncai mellett (Areál snov). Az 53 méter magas, döntött hiperboloid formájú fa-acél építmény teteje 1413 méter tengerszint feletti magasságban nyújt 360 fokos körpanorámát a havas tóra, a Szoliszkó gerincére és a Kriván monumentális csúcsára. A legfelső szinten egy bátorító üvegpadlós kilátóterasz és egy mélység fölé feszített adrenalin sétálóháló várja a látogatókat, lefelé pedig a lépcsők mellett akár egy 61 méter hosszú száraz spirálcsúszdán (tobogan) is leszáguldhatunk. Teljesen akadálymentesített, lankás spirális rámpája babakocsival is kényelmesen bejárható.",
+    routeInfo: "A csorba-tói TEŽ vasútállomástól a tó déli partján indulva, majd a síugrósáncok és az Areál snov sportközpont felé haladva kb. 15 perces kellemes gyalogos sétával érhető el. A Villa Greystone szállástól (Pod lesom) a TEŽ villamossal átszállás nélkül vagy ótátrafüredi átszállással kényelmesen megközelíthető.",
+    tips: "A toronyba a belépőjegy online, kényelmesen előre megvásárolható a Gopass rendszerén keresztül, így elkerülhető a helyszíni sorban állás a pénztárnál. A 61 méteres spirálcsúszda használatához a helyszínen külön token váltható. Téli látogatáskor a torony tetején szelesebb, hűvösebb időre érdemes számítani, így meleg sapka és szélálló kabát viselése javasolt.",
+    link: "https://gopass.travel/HU/kilatotorony-d2_1542658",
+    linkText: "Gopass Tatras Tower belépőjegy & infók",
+    isTicketLink: true,
+    videoUrl: "https://www.instagram.com/reel/DbwJh3BMrB7/?hvrq=MWZidmIyNmk3dTg0ZQ%3D%3D",
+    localVideo: "/videos/tatras-tower.mp4",
+  },
+  {
+    id: "strbske-pleso-solisko-libego",
+    title: "Solisko Express libegő & Chata pod Soliskom (1814 m)",
+    region: "strbske-pleso",
+    category: "outdoor",
+    categoryLabel: "4 személyes Ülőlift (Libegő)",
+    badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+    location: "Csorba-tó síugrósáncok (1380 m) ➡️ Chata pod Soliskom (1814 m)",
+    duration: "2 - 3 óra (menetidő fel kb. 8-10 perc)",
+    description: "A Csorba-tó melletti sportközpontból, a síugrósáncok lábától induló modern, 4 személyes nyitott ülőlift (Solisko Express). A hófedte sípályák felett lebegve repít fel az Elülső-Szoliszkó hegyi menedékházhoz (Chata pod Soliskom, 1814 m). Fentről lélegzetelállító panoráma nyílik az egész havas Csorba-tóra és az alatta elterülő Poprádi-medencére. Közvetlenül a felvonó felső állomásánál áll a híres Chata pod Soliskom hegyi menedékház, ahol a napfényes teraszon vagy a hangulatos fűtött belső térben forró gőzgombócot (parené buchty), tátrai fokhagymalevest vagy gőzölgő teát kóstolhatunk egy kellemes magashegyi pihenő keretében.",
+    routeInfo: "A csorba-tói TEŽ vasútállomástól a tó partján át a síugrósáncok és a sportközpont (Areál snov) felé kb. 15-20 perces kényelmes, festői séta vezet a felvonó völgyállomásához. A szállásunktól (Pod lesom megálló) a TEŽ villamossal átszállás nélkül vagy ótátrafüredi átszállással kényelmesen elérhető.",
+    tips: "A felvonóra a Gopass felületén a „Štrbské Pleso – Solisko retúrjegyet” (kétirányú / obojsmerný lístok) érdemes megváltani. A személyek beállításánál a felnőttek mellé a 12–17,99 éves kamaszoknak a „Junior” kedvezményes kategória választandó a kedvezményes árhoz. Mivel nyitott ülőliftről van szó, szélálló, meleg téli réteges öltözet, sapka és kesztyű erősen ajánlott! A turnikéteknél az e-mailben kapott QR-kódot kell beolvasni közvetlenül mobiltelefonról.",
+    link: "https://gopass.travel/HU/gyalogos-jegyek-strbske-pleso-d2_849",
+    linkText: "Gopass Solisko libegő jegyvásárlás & infók",
+    isTicketLink: true,
+    videoUrl: "https://www.instagram.com/reel/DV-0h6MDFRU/?utm_source=popular_topic_grid",
+    localVideo: "/videos/solisko-express.mp4",
   },
   {
     id: "skalnate-pleso-lanovka",
@@ -179,7 +221,8 @@ const programs: Program[] = [
     routeInfo: "A tátralomnici TEŽ vasútállomást elhagyva induljunk el észak felé (a hegy és a felvonók irányába), átsétálva a tágas központi parkon (Mestský park). A parkot követően a Kúpeľná utca felé, a Hotel Morava irányába enyhe emelkedőn haladjunk tovább a tiszta aszfaltozott gyalogos sétányon. A Humno Tatry étterem és a nagy központi parkoló mellett érkezünk meg a modern 15 személyes kabinos felvonó alsó állomásához (Údolná stanica). A távolság kb. 800–900 méter, kényelmes tempóban 10–12 perc séta, és a zöld/sárga túrajelzések, valamint a sípálya-táblák is egyértelműen mutatják az utat.",
     tips: "A gyalogos jegyeket (retúrjegy Skalnaté plesoig) érdemes online megváltani előre a Gopass felületén, mert így kedvezőbb az ár és elkerülhető a kasszák előtti sorban állás (a felvonó beléptetőkapuinál közvetlenül a telefonos QR-kóddal vagy chipkártyával lehet áthaladni). A tótól jó időben libegővel a Lomnici-nyeregbe is fel lehet menni, vagy külön jeggyel a Lomnici-csúcsra.",
     link: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
-    linkText: "Gopass Kő-pataki-tó gyalogos jegyek & menetrend"
+    linkText: "Gopass Kő-pataki-tó gyalogos jegyek & menetrend",
+    videoUrl: "https://www.youtube.com/shorts/FRLsaf0-yGo",
   },
   {
     id: "lomnic-csucs",
@@ -193,8 +236,10 @@ const programs: Program[] = [
     description: "A kötélen lebegő, zárt kabinos tátrai kötélpálya (szlovákul és a jegyrendszerben: Kabínková lanovka Tatranská Lomnica – Skalnaté pleso – Lomnický štít). Két szakaszból áll: először Tátralomnicról (Tatranská Lomnica) modern, zárt kabinokkal jutunk fel a Kő-pataki-tóhoz (Skalnaté pleso, 1761 m), onnan pedig a legendás lebegő piros nagykabin repít fel a Magas-Tátra második legmagasabb pontjára, a 2634 méteres Lomnici-csúcsra.",
     routeInfo: "A csúcsfelvonó első szakasza ugyanabból a tátralomnici völgyállomásból indul, mint a Kő-pataki-tó felvonója: a TEŽ vasútállomástól a parkon át észak felé haladva kb. 10–12 perc (850 m) kényelmes sétával érhető el az alsó állomás a Humno étterem és a nagy parkoló mellett.",
     tips: "A Lomnici-csúcsra a nagykabin szigorúan korlátozott létszáma miatt a jegyet kötelező jó előre megváltani a Gopass rendszerében fix idősávra! A csúcson 50 perc tölthető el a kilátóteraszon, a csillagvizsgálónál és a kávézóban. Ha a csúcsra minden hely betelt, a Kő-pataki-tóig tartó első szakaszra aznap is könnyen váltható gyalogos jegy online.",
-    link: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
-    linkText: "Gopass Lomnici-csúcs menetrend & jegyek"
+    link: "https://gopass.travel/HU/lomnicky-stit-ketiranyu-jegy-d2_324",
+    linkText: "Lomnici-csúcs lanovka jegyvásárlás (kétirányú csúcsjegy)",
+    isTicketLink: true,
+    videoUrl: "https://www.youtube.com/shorts/8ra0zIFF1pc",
   },
   {
     id: "lomnic-sedlo-libego",
@@ -208,7 +253,9 @@ const programs: Program[] = [
     description: "A csúcsfelvonó népszerű, alpesi hangulatú libegős alternatívája (szlovákul: Sedačková lanovka Lomnické sedlo). Ez a nyitott kétüléses ülőlift a Kő-pataki-tó (Skalnaté pleso, 1761 m) partjáról repít fel a 2190 méter magasan fekvő sziklás Lomnici-nyeregbe, amely Szlovákia legmagasabb síterepe és az egyik legdrámaibb magashegyi kilátópontja.",
     tips: "Ideális választás akkor is, ha a legfelső csúcsra már elfogytak a jegyek: a nyeregből fantasztikus panoráma tárul a Kis-Tarpataki-völgy sziklafalaira. Mivel teljesen nyitott ülőliftről van szó, szélálló, meleg téli réteges öltözet, sapka és kesztyű erősen ajánlott! A felvonójegyek Gopass kártyával a völgyi kabinnal kombinálva válthatók.",
     link: "https://gopass.travel/HU/resort/tatranska-lomnica",
-    linkText: "Gopass Lomnici-nyereg felvonó infók"
+    linkText: "Gopass Lomnici-nyereg felvonó infók",
+    videoUrl: "https://www.instagram.com/reel/DbITifmOTup/",
+    localVideo: "/videos/lomnic-sedlo.mp4",
   },
   {
     id: "bachledka",
@@ -300,8 +347,115 @@ const programs: Program[] = [
   }
 ];
 
+function getEmbedUrl(rawUrl: string): string {
+  // Instagram reel / post / reels
+  const igMatch = rawUrl.match(/instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/);
+  if (igMatch) {
+    return `https://www.instagram.com/reel/${igMatch[1]}/embed/`;
+  }
+  // YouTube short
+  const ytShortMatch = rawUrl.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]+)/);
+  if (ytShortMatch) {
+    return `https://www.youtube.com/embed/${ytShortMatch[1]}?autoplay=1&mute=1&playsinline=1&controls=1&rel=0`;
+  }
+  // YouTube watch / share
+  const ytWatchMatch = rawUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]+)/);
+  if (ytWatchMatch) {
+    return `https://www.youtube.com/embed/${ytWatchMatch[1]}?autoplay=1&mute=1&playsinline=1&controls=1&rel=0`;
+  }
+  return rawUrl;
+}
+
 export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boolean } = {}) {
   const [activeTab, setActiveTab] = useState<"all" | "outdoor" | "family" | "ski">("all");
+  const [selectedVideo, setSelectedVideo] = useState<{ url: string; title: string; localVideo?: string } | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // When selectedVideo changes, reset playback states & attempt muted autoplay
+  useEffect(() => {
+    if (selectedVideo) {
+      setIsMuted(true);
+      setIsPlaying(false);
+      setIsLoading(true);
+      setProgress(0);
+
+      // Attempt immediate play on mount
+      const timer = setTimeout(() => {
+        const v = videoRef.current;
+        if (v) {
+          v.muted = true;
+          v.defaultMuted = true;
+          v.play()
+            .then(() => {
+              setIsPlaying(true);
+              setIsLoading(false);
+            })
+            .catch(() => {
+              setIsLoading(false);
+              setIsPlaying(false);
+            });
+        }
+      }, 50);
+
+      return () => clearTimeout(timer);
+    }
+  }, [selectedVideo]);
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !video.duration || isNaN(video.duration)) return;
+    const current = video.currentTime;
+    const duration = video.duration;
+    const pct = Math.min(100, Math.max(0, (current / duration) * 100));
+    setProgress(pct);
+  };
+
+  const togglePlayPause = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    const newMuted = !isMuted;
+    video.muted = newMuted;
+    setIsMuted(newMuted);
+  };
+
+  // Body scroll lock & Escape key handling for video modal
+  useEffect(() => {
+    if (!selectedVideo) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedVideo(null);
+      }
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedVideo]);
 
   const filteredPrograms = activeTab === "all" 
     ? programs 
@@ -488,28 +642,19 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
             <div
               key={region.id}
               id={region.anchorId}
-              className={`rounded-3xl border-2 ${region.borderColor} ${region.bgGradient} p-5 sm:p-7 shadow-xl transition-all duration-300 scroll-mt-28`}
+              className={`rounded-3xl border-2 ${region.borderColor} ${region.bgGradient} p-4 sm:p-7 shadow-xl transition-all duration-300 scroll-mt-28`}
             >
               {/* Region Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
-                <div className="flex items-start sm:items-center gap-3">
-                  <div className={`p-2.5 rounded-2xl border shrink-0 ${region.iconBg}`}>
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                        {region.name}
-                      </h3>
-                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${region.badgeClass} font-mono`}>
-                        {regionPrograms.length} program
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      {region.subtitle}
-                    </p>
-                  </div>
-                </div>
+              <div className="w-full mb-6 pb-4 border-b border-white/10">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight w-full mb-2">
+                  {region.name}
+                </h3>
+                <p
+                  lang="hu"
+                  className="text-xs sm:text-sm text-slate-300 leading-relaxed w-full text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto]"
+                >
+                  {region.subtitle}
+                </p>
               </div>
 
               {/* Region Cards Grid */}
@@ -593,17 +738,54 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
                     </div>
 
                     {/* Bottom Actions */}
-                    {program.link && (
-                      <div className="pt-2 border-t border-slate-800/80">
-                        <a
-                          href={program.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-200 transition-colors"
-                        >
-                          <span>{program.linkText || "Részletek és hivatalos oldal"}</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
+                    {(program.link || program.secondaryLink || program.videoUrl) && (
+                      <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                        {program.videoUrl && (() => {
+                          const isYt = program.videoUrl.includes("youtube.com") || program.videoUrl.includes("youtu.be");
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => setSelectedVideo({ url: program.videoUrl!, title: program.title, localVideo: program.localVideo })}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                                isYt
+                                  ? "bg-gradient-to-r from-red-500/25 via-rose-500/25 to-amber-500/25 hover:from-red-500/40 hover:via-rose-500/40 hover:to-amber-500/40 text-red-200 hover:text-white border-red-500/50 hover:border-red-400 animate-video-pulse-yt"
+                                  : "bg-gradient-to-r from-pink-500/25 via-rose-500/25 to-purple-500/25 hover:from-pink-500/40 hover:via-rose-500/40 hover:to-purple-500/40 text-pink-200 hover:text-white border-pink-500/50 hover:border-pink-400 animate-video-pulse-ig"
+                              }`}
+                              title={`${program.title} videó megtekintése`}
+                            >
+                              <Play className={`w-3.5 h-3.5 shrink-0 ${isYt ? "fill-red-400 text-red-400" : "fill-pink-400 text-pink-400"} animate-pulse`} />
+                              <span>Videó ({isYt ? "YouTube" : "Instagram"})</span>
+                            </button>
+                          );
+                        })()}
+                        {program.link && (
+                          <a
+                            href={program.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-all ${
+                              program.isTicketLink
+                                ? "px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 shadow-sm"
+                                : "text-sky-400 hover:text-sky-200"
+                            }`}
+                          >
+                            {program.isTicketLink && <Ticket className="w-3.5 h-3.5 shrink-0" />}
+                            <span>{program.linkText || "Részletek és hivatalos oldal"}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                          </a>
+                        )}
+                        {program.secondaryLink && (
+                          <a
+                            href={program.secondaryLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 transition-all shadow-sm"
+                          >
+                            <Ticket className="w-3.5 h-3.5 shrink-0" />
+                            <span>{program.secondaryLinkText || "Jegyvásárlás"}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
@@ -613,6 +795,166 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
           );
         })}
       </div>
+
+      {/* Interactive Video Modal for Programs (Rendered via Portal to break free from parent CSS transforms) */}
+      {mounted && selectedVideo && typeof document !== "undefined" && createPortal((() => {
+        const isYt = selectedVideo.url.includes("youtube.com") || selectedVideo.url.includes("youtu.be");
+        const platformAction = isYt ? "Megnyitás YouTube-on" : "Megnyitás Instagramon";
+        const hasLocalVideo = !!selectedVideo.localVideo;
+
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedVideo.title} videó`}
+            className="fixed inset-0 z-[9999] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+            onClick={() => setSelectedVideo(null)}
+          >
+            <div
+              className={`relative w-full max-w-[380px] sm:max-w-[420px] h-[86vh] sm:h-[88vh] max-h-[760px] aspect-[9/16] rounded-3xl overflow-hidden bg-black border ${
+                isYt ? "border-red-500/40 shadow-2xl shadow-red-500/25" : "border-pink-500/40 shadow-2xl shadow-pink-500/25"
+              } flex flex-col select-none animate-in zoom-in-95 duration-200`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Dynamic Progress Line (for local video) */}
+              {hasLocalVideo && (
+                <div className="absolute top-0 inset-x-0 h-1 bg-white/10 z-50 overflow-hidden pointer-events-none">
+                  <div
+                    className="h-full bg-gradient-to-r from-pink-500 via-rose-400 to-amber-300 transition-all duration-150 ease-linear"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+              )}
+
+              {/* Top Bar with Program Title & Direct Link & Controls */}
+              <div className="absolute top-3 inset-x-3 z-30 flex items-center justify-between gap-2 pointer-events-none">
+                <a
+                  href={selectedVideo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/85 hover:bg-black border border-white/20 backdrop-blur-md text-[11px] transition-all shadow-lg group max-w-[calc(100%-85px)] truncate ${
+                    isYt ? "text-red-200 hover:text-white hover:border-red-500/60" : "text-pink-200 hover:text-white hover:border-pink-500/60"
+                  }`}
+                  title={`${selectedVideo.title} – ${platformAction}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <Sparkles className={`w-3.5 h-3.5 group-hover:rotate-12 transition-transform shrink-0 ${isYt ? "text-red-400" : "text-pink-400"}`} />
+                  <span className="font-semibold tracking-wide truncate">{selectedVideo.title}</span>
+                  <ExternalLink className={`w-3 h-3 text-slate-400 transition-colors ml-0.5 shrink-0 ${isYt ? "group-hover:text-red-300" : "group-hover:text-pink-300"}`} />
+                </a>
+
+                <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+                  {/* Sound Toggle (for local video) */}
+                  {hasLocalVideo && (
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      className="p-2 rounded-full bg-black/85 hover:bg-slate-800 text-white border border-white/25 hover:border-pink-400 shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                      aria-label={isMuted ? "Hang bekapcsolása" : "Némítás"}
+                      title={isMuted ? "Hang bekapcsolása" : "Némítás"}
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-4 h-4 text-slate-300" />
+                      ) : (
+                        <Volume2 className="w-4 h-4 text-emerald-400" />
+                      )}
+                    </button>
+                  )}
+
+                  {/* Close Button */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVideo(null)}
+                    className="p-2 rounded-full bg-black/85 hover:bg-rose-500 text-white border border-white/25 hover:border-rose-400 shadow-xl backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                    aria-label="Videó bezárása"
+                    title="Bezárás (ESC)"
+                  >
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Video Content: Local HTML5 Video (starts muted & auto-plays) or YouTube Embed */}
+              {hasLocalVideo ? (
+                <div
+                  className="w-full h-full relative bg-black cursor-pointer overflow-hidden flex items-center justify-center"
+                  onClick={togglePlayPause}
+                >
+                  <video
+                    ref={(el) => {
+                      videoRef.current = el;
+                      if (el) {
+                        el.muted = isMuted;
+                        el.defaultMuted = true;
+                        el.play().then(() => setIsPlaying(true)).catch(() => {});
+                      }
+                    }}
+                    key={selectedVideo.localVideo}
+                    src={selectedVideo.localVideo}
+                    autoPlay
+                    playsInline
+                    loop
+                    muted={isMuted}
+                    preload="auto"
+                    onLoadedData={(e) => {
+                      e.currentTarget.muted = isMuted;
+                      e.currentTarget.play().then(() => setIsPlaying(true)).catch(() => {});
+                    }}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onTimeUpdate={handleTimeUpdate}
+                    className="w-full h-full object-cover"
+                  />
+
+                  {/* Play/Pause Overlay Indicator on click */}
+                  {!isPlaying && (
+                    <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center pointer-events-none transition-opacity">
+                      <div className="p-4 rounded-full bg-black/70 border border-white/30 text-white shadow-2xl">
+                        <Play className="w-8 h-8 fill-white translate-x-0.5" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="w-full h-full relative bg-black flex items-center justify-center pt-11 pb-14">
+                  <iframe
+                    src={getEmbedUrl(selectedVideo.url)}
+                    className="w-full h-full border-0 rounded-2xl bg-black"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    title={`${selectedVideo.title} videó`}
+                  />
+                </div>
+              )}
+
+              {/* Bottom Bar: Direct platform jump & Close */}
+              <div className="absolute bottom-3 inset-x-3 z-30 flex items-center gap-2">
+                <a
+                  href={selectedVideo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex-1 py-2 px-3 rounded-xl border text-xs transition-all text-center backdrop-blur-md font-semibold shadow-lg flex items-center justify-center gap-1.5 ${
+                    isYt
+                      ? "bg-red-600/90 hover:bg-red-600 border-red-500 text-white shadow-red-600/20"
+                      : "bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 border-pink-400/50 text-white shadow-pink-500/20"
+                  }`}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span>{platformAction}</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-90 shrink-0" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedVideo(null)}
+                  className="py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white transition-all cursor-pointer font-medium"
+                >
+                  Bezárás
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })(), document.body)}
     </section>
   );
 }

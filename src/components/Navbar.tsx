@@ -114,6 +114,7 @@ export default function Navbar() {
           {/* Logo / Brand - goes out to the left */}
           <Link
             href="/"
+            prefetch={false}
             onClick={handleLogoClick}
             className="flex items-center gap-2.5 sm:gap-3.5 text-white group cursor-pointer hover:scale-[1.02] transition-transform duration-200 shrink-0"
           >

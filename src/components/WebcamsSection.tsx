@@ -9,7 +9,8 @@ import {
   X, 
   Maximize2, 
   RefreshCw,
-  Radio
+  Radio,
+  Ticket
 } from "lucide-react";
 import Hls from "hls.js";
 
@@ -23,6 +24,8 @@ interface WebcamData {
   thumbUrl: string;
   streamUrl: string;
   gopassUrl: string;
+  ticketUrl?: string;
+  ticketText?: string;
 }
 
 export default function WebcamsSection() {
@@ -43,6 +46,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-9-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM23.stream/playlist.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/tatranska-lomnica/webcams?cam=4",
+      ticketUrl: "https://gopass.travel/HU/lomnicky-stit-ketiranyu-jegy-d2_324",
+      ticketText: "Lomnici-csúcs lanovka jegyvásárlás",
     },
     {
       title: "Lomnici-nyereg",
@@ -54,6 +59,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-76-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM44.stream/playlist.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/tatranska-lomnica/webcams?cam=1",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
+      ticketText: "Lomnici-nyereg felvonójegy",
     },
     {
       title: "Kő-pataki-tó",
@@ -64,7 +71,9 @@ export default function WebcamsSection() {
       category: "Középállomás & Hegyitó",
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-65-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM29.stream/playlist.m3u8",
-      gopassUrl: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
+      gopassUrl: "https://gopass.travel/HU/resort/tatranska-lomnica/webcams?cam=3",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
+      ticketText: "Kő-pataki-tó felvonójegy",
     },
     {
       title: "Štart Középállomás",
@@ -76,6 +85,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-35-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM34.stream/playlist.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/tatranska-lomnica/webcams?cam=5",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
+      ticketText: "Tátralomnic felvonójegy",
     },
     {
       title: "Tátralomnic Völgyállomás",
@@ -87,6 +98,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-36-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM33.stream/playlist.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/tatranska-lomnica/webcams?cam=2",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-tatranska-lomnica-d2_848",
+      ticketText: "Tátralomnic felvonójegy",
     },
     {
       title: "Tarajka (Hrebienok)",
@@ -97,7 +110,9 @@ export default function WebcamsSection() {
       category: "Szánkópálya & Jégdóm",
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-43-640.jpg",
       streamUrl: "https://stream.profi-net.sk/tmr/STREAM14.stream/playlist.m3u8",
-      gopassUrl: "https://gopass.travel/HU/gyalogos-jegyek-stary-smokovec-d2_851",
+      gopassUrl: "https://gopass.travel/HU/resort/stary-smokovec/webcams?cam=1",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-stary-smokovec-d2_851",
+      ticketText: "Tarajka sikló jegyvásárlás",
     },
     {
       title: "Csorba-tó Sáncok & Pályák",
@@ -109,6 +124,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-199-640.jpg",
       streamUrl: "https://stream.profi-net.sk/strba/STRB_AREAL.stream/chunklist_w1991372123.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/strbske-pleso/webcams?cam=3",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-strbske-pleso-d2_849",
+      ticketText: "Solisko libegő jegyvásárlás",
     },
     {
       title: "Csorba-tó Téli Panoráma",
@@ -120,6 +137,8 @@ export default function WebcamsSection() {
       thumbUrl: "https://cdn-dwh.tmr.sk/api/v2/file-fetch/uploads/cams/cam-210-640.jpg",
       streamUrl: "https://stream.profi-net.sk/strba/PANORAMA_VT.stream/playlist.m3u8",
       gopassUrl: "https://gopass.travel/HU/resort/strbske-pleso/webcams?cam=4",
+      ticketUrl: "https://gopass.travel/HU/gyalogos-jegyek-strbske-pleso-d2_849",
+      ticketText: "Solisko libegő jegyvásárlás",
     },
   ];
 
@@ -285,27 +304,43 @@ export default function WebcamsSection() {
             </div>
 
             {/* Action Buttons: Open Live Modal & Gopass Link */}
-            <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => handleOpenModal(cam)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/30 hover:border-sky-400/60 transition-all cursor-pointer flex-1 justify-center shadow-sm"
-                title={`${cam.title} élő adás megnyitása`}
-              >
-                <Play className="w-3 h-3 fill-sky-200" />
-                <span>Élő adás</span>
-              </button>
+            <div className="pt-3 border-t border-slate-800 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleOpenModal(cam)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/30 hover:border-sky-400/60 transition-all cursor-pointer flex-1 justify-center shadow-sm"
+                  title={`${cam.title} élő adás megnyitása`}
+                >
+                  <Play className="w-3 h-3 fill-sky-200" />
+                  <span>Élő adás</span>
+                </button>
 
-              <a
-                href={cam.gopassUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-all"
-                title={`${cam.title} hivatalos Gopass weboldal`}
-              >
-                <span>Gopass</span>
-                <ExternalLink className="w-3 h-3 opacity-70" />
-              </a>
+                <a
+                  href={cam.gopassUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-all shrink-0"
+                  title={`${cam.title} hivatalos Gopass weboldal`}
+                >
+                  <span>Gopass</span>
+                  <ExternalLink className="w-3 h-3 opacity-70" />
+                </a>
+              </div>
+
+              {cam.ticketUrl && (
+                <a
+                  href={cam.ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 transition-all shadow-sm text-center"
+                  title={`${cam.title} felvonó jegyvásárlás`}
+                >
+                  <Ticket className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{cam.ticketText || "Lanovka jegyvásárlás"}</span>
+                  <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
+                </a>
+              )}
             </div>
           </div>
         ))}
@@ -394,7 +429,7 @@ export default function WebcamsSection() {
                 <span>Közvetlen élő adás a Tatry Mountain Resorts (TMR) szerveréről.</span>
               </span>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={selectedCam.gopassUrl}
                   target="_blank"
@@ -404,6 +439,20 @@ export default function WebcamsSection() {
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Megnyitás Gopass oldalon</span>
                 </a>
+
+                {selectedCam.ticketUrl && (
+                  <a
+                    href={selectedCam.ticketUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold flex items-center gap-1.5 transition-colors"
+                    title={`${selectedCam.title} felvonó jegyvásárlás`}
+                  >
+                    <Ticket className="w-3.5 h-3.5" />
+                    <span>{selectedCam.ticketText || "Felvonó jegyvásárlás"}</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                  </a>
+                )}
 
                 <button
                   onClick={handleCloseModal}
