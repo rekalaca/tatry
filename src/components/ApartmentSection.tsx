@@ -459,7 +459,11 @@ export default function ApartmentSection() {
               <span>Villa Greystone • 3 Csillagos Prémium Hegyi Apartmanház (8 önálló egység)</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-              Alapadatok, Elhelyezkedés & Kapcsolat
+              <span className="hidden sm:inline">Alapadatok, Elhelyezkedés & Kapcsolat</span>
+              <span className="flex flex-col items-center text-center sm:hidden leading-tight">
+                <span>Adatok - Cím</span>
+                <span>Kapcsolat</span>
+              </span>
             </h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 text-sm text-slate-300 pt-2">
@@ -694,8 +698,9 @@ export default function ApartmentSection() {
       {/* House Rules & Policies */}
       <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800 mb-14 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
         <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 flex items-center gap-2">
-          <Clock className="w-5 h-5 text-sky-400" />
-          <span>Házirend, Bejelentkezés & Szabályzat</span>
+          <Clock className="w-5 h-5 text-sky-400 shrink-0" />
+          <span className="hidden sm:inline">Házirend, Bejelentkezés & Szabályzat</span>
+          <span className="sm:hidden">Házirend & Szabályzat</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -878,7 +883,7 @@ export default function ApartmentSection() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className={visibleCount < apartmentImages.length ? "hidden sm:flex items-center gap-2" : "flex items-center gap-2"}>
           {visibleCount < apartmentImages.length ? (
             <button
               onClick={() => setVisibleCount(apartmentImages.length)}
