@@ -7,7 +7,7 @@ import ProgramsSection from "@/components/ProgramsSection";
 import { Utensils, Waves, Train, CheckSquare, HeartPulse } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Téli Programok & Kirándulások • Magas-Tátra | Villa Greystone",
+  title: "Téli Programok & Kirándulások • Magas-Tátra | Tátra Túra 2027",
   description:
     "Ótátrafüred & Tarajka (Hrebienok) Jégdóm, 2,5 km-es kivilágított szánkópálya, Csorba-tó téli sétányai, Lomnici-csúcs és az AquaCity Poprad élményfürdő a Villa Greystone vendégei számára.",
 };

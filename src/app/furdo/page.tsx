@@ -7,7 +7,7 @@ import WellnessSection from "@/components/WellnessSection";
 import { Compass, Utensils, Train, CheckSquare, HeartPulse } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Fürdők & Wellness Pihenés • Magas-Tátra | Villa Greystone",
+  title: "Fürdők & Wellness Pihenés • Magas-Tátra | Tátra Túra 2027",
   description:
     "AquaCity Poprad, Termy BUKOVINA, Terma Bania és Termy Zakopiańskie élményfürdők, valamint a Villa Greystone privát jakuzzija és szaunája.",
 };

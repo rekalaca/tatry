@@ -7,7 +7,7 @@ import DiningSection from "@/components/DiningSection";
 import { Compass, Waves, Train, CheckSquare, HeartPulse } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Gasztronómia & Koliba Élmény • Magas-Tátra | Villa Greystone",
+  title: "Gasztronómia & Koliba Élmény • Magas-Tátra | Tátra Túra 2027",
   description:
     "Autentikus tátrai ízek, juhtúrós sztrapacska, fokhagymaleves cipóban, a legjobb tátrai éttermek (Koliba Tatry, Koliba Kamzík, Humno Tatry, Koliba Restaurant Penzión), La Famiglia, La Primavera és Dobré Časy a Villa Greystone vendégeinek.",
 };

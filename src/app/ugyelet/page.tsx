@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Orvosi Ügyeletek & Gyógyszertárak • Magas-Tátra | Villa Greystone",
+  title: "Orvosi Ügyeletek & Gyógyszertárak • Magas-Tátra | Tátra Túra 2027",
   description:
     "Fontos segélyhívó számok, a Poprádi Kórház 0–24 sürgősségi és felnőtt/gyermek háziorvosi ügyelete, hegyvidéki rendelők, hétvégén is nyitva tartó gyógyszertárak és HZS hegyi mentési tudnivalók.",
 };

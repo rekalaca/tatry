@@ -7,7 +7,7 @@ import PackingChecklist from "@/components/PackingChecklist";
 import { Compass, Utensils, Waves, Train, HeartPulse } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Mit ne felejtsünk otthon? • Csomagolási Notesz | Villa Greystone",
+  title: "Mit ne felejtsünk otthon? • Csomagolási Notesz | Tátra Túra 2027",
   description:
     "Interaktív családi csomagolólista a téli tátrai utazáshoz: személyes öltözet, szánkózás, autó, okmányok, egészség, wellness, elektronika és konyhai kiegészítők menthető állapotban.",
 };

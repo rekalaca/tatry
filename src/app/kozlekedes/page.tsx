@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Közlekedés a Magas-Tátrában • Tátrai Villamos (TEŽ)",
+  title: "Közlekedés a Magas-Tátrában • Tátrai Villamos (TEŽ) | Tátra Túra 2027",
   description:
     "Részletes tátrai közlekedési kalauz: Tátrai Villamosvasút (TEŽ) élő menetrendi térképpel, 183 és 184-es vonalak menetrendjével, jegyárakkal és autós kisokossal a Villa Greystone vendégei számára.",
 };
