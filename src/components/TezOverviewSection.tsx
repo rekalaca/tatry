@@ -1,11 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import { createPortal } from "react-dom";
 import { Info, ZoomIn, X } from "lucide-react";
 
 export default function TezOverviewSection() {
+  const [mounted, setMounted] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close on Escape key press and safely handle body scroll lock
   useEffect(() => {
@@ -74,13 +79,16 @@ export default function TezOverviewSection() {
           className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-900 border border-sky-500/20 shadow-xl group cursor-pointer hover:border-sky-400/50 hover:shadow-2xl hover:shadow-sky-500/20 transition-all duration-300"
           title="Kattints a kép nagyításához!"
         >
-          <Image
-            src="/pictures/tez/tez_tatry_magyar.jpg"
-            alt="Tátrai villamos hegyi háttérrel"
-            fill
-            sizes="(max-width: 1024px) 100vw, 33vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
+          <picture>
+            <source srcSet="/pictures/tez/tez_tatry_magyar.webp" type="image/webp" />
+            <img
+              src="/pictures/tez/tez_tatry_magyar.jpg"
+              alt="Tátrai villamos hálózati térkép"
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
 
           {/* Hover zoom indicator */}
@@ -100,44 +108,49 @@ export default function TezOverviewSection() {
         </div>
       </div>
 
-      {/* Fullscreen Centered Lightbox Modal (Optimized for mobile & desktop) */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setLightboxOpen(false)}
-        >
-          {/* Always visible Close Button at top-right with icon & text */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxOpen(false);
-            }}
-            className="fixed top-3 right-3 sm:top-6 sm:right-6 z-[110] flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/95 text-white hover:bg-sky-600 border border-slate-600 hover:border-sky-400 shadow-2xl transition-all active:scale-95 text-xs font-semibold cursor-pointer"
-            aria-label="Bezárás"
-          >
-            <X className="w-5 h-5 text-sky-400" />
-            <span>Bezárás</span>
-          </button>
-
-          {/* Centered Image Container - strictly within screen bounds, no bottom text */}
+      {/* Fullscreen Centered Lightbox Modal rendered via Portal to avoid fixed-position clipping */}
+      {mounted &&
+        lightboxOpen &&
+        createPortal(
           <div
-            className="relative w-full max-w-5xl h-[72vh] sm:h-[82vh] max-h-[84dvh] rounded-2xl overflow-hidden bg-slate-950/90 border border-sky-400/30 shadow-2xl shadow-sky-500/20 flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-[9999] bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setLightboxOpen(false)}
           >
-            <Image
-              src="/pictures/tez/tez_tatry_magyar.jpg"
-              alt="Környezetbarát hegyi utazás - Tátrai villamos hegyi háttérrel nagy méretben"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 85vw"
-              className="object-contain select-none p-1 sm:p-2"
-            />
-          </div>
-        </div>
-      )}
+            {/* Always visible Close Button at top-right with icon & text */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxOpen(false);
+              }}
+              className="fixed top-3 right-3 sm:top-6 sm:right-6 z-[10000] flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/95 text-white hover:bg-sky-600 border border-slate-600 hover:border-sky-400 shadow-2xl transition-all active:scale-95 text-xs font-semibold cursor-pointer"
+              aria-label="Bezárás"
+            >
+              <X className="w-5 h-5 text-sky-400" />
+              <span>Bezárás</span>
+            </button>
+
+            {/* Centered Image Container - strictly within screen bounds */}
+            <div
+              className="relative w-full max-w-5xl max-h-[84dvh] rounded-2xl overflow-hidden bg-slate-950/90 border border-sky-400/30 shadow-2xl shadow-sky-500/20 flex items-center justify-center p-1 sm:p-2"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <picture className="w-full h-full flex items-center justify-center">
+                <source srcSet="/pictures/tez/tez_tatry_magyar.webp" type="image/webp" />
+                <img
+                  src="/pictures/tez/tez_tatry_magyar.jpg"
+                  alt="Környezetbarát hegyi utazás - Tátrai villamos hálózati térkép nagy méretben"
+                  loading="eager"
+                  decoding="async"
+                  className="max-h-[80dvh] w-auto max-w-full object-contain select-none rounded-xl"
+                />
+              </picture>
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

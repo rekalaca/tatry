@@ -283,7 +283,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                 </ul>
               </div>
 
-              {/* 3 gomb: Magyar étlap, Szlovák étlap, Google Térkép */}
+              {/* 4 gomb: Magyar étlap, Szlovák étlap, Hivatalos Honlap, Google Térkép */}
               <div className="space-y-2 sm:space-y-2.5 pt-3.5 sm:pt-5 border-t border-amber-500/20">
                 {/* Magyar étlap */}
                 <div className="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-orange-600 p-0.5 rounded-xl shadow-lg shadow-amber-500/20">
@@ -326,6 +326,18 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                     <Download className="w-4 h-4" />
                   </a>
                 </div>
+
+                {/* Hivatalos Honlap gomb */}
+                <a
+                  href="https://www.kolibatatry.sk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-slate-900/90 hover:bg-slate-800 text-amber-200 hover:text-white border border-amber-500/30 hover:border-amber-400 transition-all flex items-center justify-center gap-2 group"
+                >
+                  <Globe className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Hivatalos Honlap</span>
+                  <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
 
                 {/* Google Térkép gomb */}
                 <a

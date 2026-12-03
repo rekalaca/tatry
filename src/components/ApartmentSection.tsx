@@ -26,7 +26,6 @@ import {
   FileText,
   Download,
   Train,
-  CheckCircle2,
   ExternalLink,
   Copy,
   Check,
@@ -55,35 +54,30 @@ const roomsData = [
     title: "1. Fő Hálószoba (Szülői háló)",
     type: "Külön nyíló hálószoba",
     features: "1 kényelmes queen méretű franciaágy, prémium ágynemű, gardróbszekrény és éjjeliszekrények.",
-    benefit: "Csendes, elszeparált nyugodt alvótér a szülőknek egy fárasztó túranap után.",
     icon: Bed,
   },
   {
     title: "2. Második Hálószoba (Nappali szoba)",
     type: "Tágas kapcsolódó alvótér",
     features: "1 teljes értékű franciaágy, amely közvetlenül az élettérhez kapcsolódik (nyitottabb spací kút jelleg).",
-    benefit: "Kényelmes, prémium fekhely a fiatalok számára, közvetlen közelségben a nappalihoz.",
     icon: Bed,
   },
   {
     title: "Nappali & Családi Étkezősarok",
     type: "Világos közösségi élettér",
     features: "Síkképernyős műholdas LCD televízió (kábel- és műholdcsatornák), étkezőasztal 4 kényelmes székkel, közvetlen teraszkapcsolat.",
-    benefit: "A közös esti társasozások, beszélgetések és családi étkezések központi helyszíne.",
     icon: Tv,
   },
   {
     title: "Fürdőszoba & Külön Privát WC",
     type: "Két külön helyiség",
     features: "Modern burkolatú fürdőszoba zuhanyfülkével, hajszárítóval, prémium törölközőkkel és piperecikkekkel. Külön helyiségben lévő privát WC kézmosóval.",
-    benefit: "A szeparált WC óriási előny 4 fős család reggeli és esti készülődésénél: nincs sorban állás!",
     icon: Bath,
   },
   {
     title: "2 Külön Panorámás Erkély / Terasz",
     type: "Közvetlen hegyi kilátás",
     features: "2 saját erkély/terasz kényelmes kerti bútorokkal, közvetlen, akadálytalan kilátással a Magas-Tátra sziklacsúcsaira.",
-    benefit: "Reggeli kávézás a felkelő napban és esti forró tea a havas hegycsúcsok látványával.",
     icon: Home,
   },
 ];
@@ -567,50 +561,23 @@ export default function ApartmentSection() {
             return (
               <div
                 key={idx}
-                className="glass-panel p-5 rounded-2xl border border-sky-500/20 hover:border-sky-400/50 shadow-[0_12px_32px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.85),0_0_25px_rgba(56,189,248,0.2)] hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+                className="glass-panel p-5 rounded-2xl border border-sky-500/20 hover:border-sky-400/50 shadow-[0_12px_32px_rgba(0,0,0,0.7),0_2px_8px_rgba(0,0,0,0.4)] hover:shadow-[0_18px_45px_rgba(0,0,0,0.85),0_0_25px_rgba(56,189,248,0.2)] hover:-translate-y-0.5 transition-all flex flex-col"
               >
-                <div>
-                  <div className="flex items-center gap-2.5 mb-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-white font-sans">{room.title}</h4>
-                      <span className="text-[11px] font-medium text-sky-400">{room.type}</span>
-                    </div>
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-3 text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full" lang="hu">
-                    {room.features}
-                  </p>
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-white font-sans">{room.title}</h4>
+                    <span className="text-[11px] font-medium text-sky-400">{room.type}</span>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-amber-200/90 flex items-start gap-1.5 shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                  <span className="text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full" lang="hu">
-                    <strong>Családi szempont:</strong> {room.benefit}
-                  </span>
-                </div>
+                <p className="text-xs text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full" lang="hu">
+                  {room.features}
+                </p>
               </div>
             );
           })}
-
-          {/* Quick Summary Card */}
-          <div className="glass-panel p-5 rounded-2xl border border-amber-500/30 bg-amber-500/5 shadow-[0_12px_32px_rgba(0,0,0,0.7),0_0_25px_rgba(245,158,11,0.18)] flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <CheckCircle2 className="w-5 h-5 text-amber-400" />
-                <h4 className="text-base font-bold text-white font-sans">Miért tökéletes számunkra?</h4>
-              </div>
-              <ul className="space-y-1.5 text-xs text-slate-300 pt-1">
-                <li>• Kényelmesen elfér a 4 fős család (2 db franciaágy)</li>
-                <li>• Külön WC kézmosóval – gyorsabb reggeli készülődés</li>
-                <li>• 2 saját erkély közvetlen Magas-Tátra hegyi panorámával</li>
-                <li>• Csendes, nyugodt hegyi alpesi környezet</li>
-              </ul>
-            </div>
-            <div className="mt-4 pt-3 border-t border-amber-500/20 text-[11px] text-amber-300 font-medium">
-              Villa Greystone • Nová Lesná
-            </div>
-          </div>
         </div>
       </div>
 
