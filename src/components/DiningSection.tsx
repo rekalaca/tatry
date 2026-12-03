@@ -142,9 +142,10 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
     <section id="gasztro" className={`${isSubpage ? "pt-2 pb-12 sm:pb-16" : "py-10 sm:py-20"} px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto`}>
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3 sm:mb-4">
-          Gasztronómia &{" "}
-          <span className="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
+        <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3 sm:mb-4 leading-tight">
+          <span className="block sm:inline">Gasztronómia</span>
+          <span className="block sm:inline sm:mx-2 text-amber-300">&amp;</span>
+          <span className="block sm:inline bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">
             Koliba Élmény
           </span>
         </h2>
@@ -163,12 +164,12 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-2">
-              <Flame className="w-4 h-4 text-orange-400" />
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex items-center justify-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-2">
+              <Flame className="w-4 h-4 text-orange-400 shrink-0" />
               <span>Közvetlenül a Villa Greystone mellett • Ingyenes Házhoz Szállítás</span>
             </div>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center">
               Koliba Tatry Tradicionális Étterem
             </h3>
           </div>
@@ -362,15 +363,15 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5">
                 <span>🏔️ Tradicionális Tátrai Faház Étterem</span>
               </span>
               <span className="text-slate-400">• Starý Smokovec (A Hrebienok sikló mellett)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center">
               Koliba Kamzík Ótátrafüred
             </h3>
           </div>
@@ -522,8 +523,8 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 flex items-center gap-1.5">
                 <Music className="w-3.5 h-3.5 text-purple-400" />
                 <span>Étterem, Après-Ski & Zenés Klub</span>
@@ -531,8 +532,10 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
               <span className="text-slate-400">• Tatranská Lomnica (A kabinos felvonó völgyállomásánál)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Humno Tatry Restaurant & Music Club
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center leading-tight">
+              <span className="block sm:inline">Humno Tatry Restaurant</span>
+              <span className="block sm:inline sm:mx-2">&amp;</span>
+              <span className="block sm:inline">Music Club</span>
             </h3>
           </div>
 
@@ -683,8 +686,8 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-orange-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-orange-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-300 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-orange-400" />
                 <span>Nyílt Parázson Sült Ételek & Élő Zene</span>
@@ -692,8 +695,10 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
               <span className="text-slate-400">• Starý Smokovec (A Szlavkói-csúcs lábánál)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Koliba Restaurant & Penzión Ótátrafüred
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center leading-tight">
+              <span className="block sm:inline">Koliba Restaurant</span>
+              <span className="block sm:inline sm:mx-2">&amp;</span>
+              <span className="block sm:inline">Penzión Ótátrafüred</span>
             </h3>
           </div>
 
@@ -844,16 +849,18 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center gap-1.5">
                 <span>🇮🇹 Autentikus Olasz Vezetés & Konyha</span>
               </span>
               <span className="text-slate-400">• Horný Smokovec (Starý Smokovec)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Manuel Caffé & Bistro Italiano
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center leading-tight">
+              <span className="block sm:inline">Manuel Caffé</span>
+              <span className="block sm:inline sm:mx-2">&amp;</span>
+              <span className="block sm:inline">Bistro Italiano</span>
             </h3>
           </div>
 
@@ -1005,16 +1012,18 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 flex items-center gap-1.5">
                 <span>🍕 Autentikus Olasz Pizzéria & Ristorante</span>
               </span>
               <span className="text-slate-400">• Poprád Belvárosa (Štefánikova utca)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              La Primavera Pizzeria & Ristorante Poprad
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center leading-tight">
+              <span className="block sm:inline">La Primavera Pizzeria</span>
+              <span className="block sm:inline sm:mx-2">&amp;</span>
+              <span className="block sm:inline">Ristorante Poprad</span>
             </h3>
           </div>
 
@@ -1186,8 +1195,8 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 flex items-center gap-1.5">
                 <Beer className="w-3.5 h-3.5 text-amber-400" />
                 <span>Kézműves Sörház & Gourmet Burgerező</span>
@@ -1195,8 +1204,10 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
               <span className="text-slate-400">• Poprád Belvárosa (Levočská utca)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Dobré Časy & Burger Poprad
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center leading-tight">
+              <span className="block sm:inline">Dobré Časy</span>
+              <span className="block sm:inline sm:mx-2">&amp;</span>
+              <span className="block sm:inline">Burger Poprad</span>
             </h3>
           </div>
 
@@ -1347,15 +1358,15 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
 
         <div className="relative z-10">
           {/* Card Title (Full Width Header) */}
-          <div className="mb-4 sm:mb-6">
-            <div className="flex flex-wrap items-center gap-2 text-teal-300 text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="mb-4 sm:mb-6 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2 text-teal-300 text-xs font-semibold uppercase tracking-wider mb-2">
               <span className="px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 flex items-center gap-1.5">
                 <span>🇮🇹 Mediterrán Olasz Konyha & Pizzéria</span>
               </span>
               <span className="text-slate-400">• Tatranská Lomnica (A TEŽ vasútállomásnál)</span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-center">
               La Famiglia Ristorante Italiano Tátralomnic
             </h3>
           </div>

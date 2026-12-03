@@ -206,9 +206,11 @@ export default function GasztroMap() {
 
       {/* Header bar - Full Div Width above content */}
       <div className="relative z-10 w-full mb-4 sm:mb-6 pb-3.5 sm:pb-5 border-b border-slate-800">
-        <div className="w-full mb-3">
-          <h3 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-            Éttermek elhelyezkedése & Távolságok
+        <div className="w-full mb-3 text-center sm:text-left">
+          <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-tight">
+            <span className="block sm:inline">Éttermek elhelyezkedése</span>
+            <span className="block sm:inline sm:mx-2 text-amber-300">&amp;</span>
+            <span className="block sm:inline">Távolságok</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 mt-1">
             Kattints bármelyik étteremre a térképen vagy a listában a pontos menetidő és cím megtekintéséhez.
@@ -278,7 +280,7 @@ export default function GasztroMap() {
       {/* Main Map Area: SVG Canvas + Active Card Grid */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* SVG Map (7 Cols on desktop) */}
-        <div className="lg:col-span-7 bg-slate-950/90 rounded-xl sm:rounded-2xl border border-slate-800/80 p-2 sm:p-4 shadow-xl overflow-hidden relative">
+        <div className="lg:col-span-7 bg-slate-950/90 rounded-xl sm:rounded-2xl border border-white p-2 sm:p-4 shadow-xl overflow-hidden relative">
           <div className="relative w-full aspect-[860/620] select-none">
             <svg
               viewBox="0 0 860 620"
