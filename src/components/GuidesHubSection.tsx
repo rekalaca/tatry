@@ -137,7 +137,7 @@ export default function GuidesHubSection() {
                     <Icon className="w-6 h-6" />
                   </div>
                   <span
-                    className={`text-[11px] font-bold px-3 py-1 rounded-full border ${item.badgeClass}`}
+                    className={`text-[0.875rem] font-bold px-3 py-1 rounded-full border ${item.badgeClass}`}
                   >
                     {item.badge}
                   </span>

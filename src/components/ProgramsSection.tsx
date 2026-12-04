@@ -548,7 +548,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
               />
             </div>
             <div className="text-xs font-bold text-white mb-1">Železničná spoločnosť Slovensko</div>
-            <p className="text-[11px] text-slate-400 leading-normal mb-3">
+            <p className="text-[0.875rem] text-slate-400 leading-normal mb-3">
               Hivatalos szlovák vasúttársaság (TEŽ & OŽ hegyi vonalak)
             </p>
             <a
@@ -624,7 +624,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
               className="px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 hover:border-slate-700 text-xs transition-all flex items-center gap-1.5"
             >
               <span>{reg.shortName}</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 font-mono">
+              <span className="text-[0.8125rem] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-400 font-mono">
                 {count}
               </span>
             </a>
@@ -832,7 +832,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
                   href={selectedVideo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/85 hover:bg-black border border-white/20 backdrop-blur-md text-[11px] transition-all shadow-lg group max-w-[calc(100%-85px)] truncate ${
+                  className={`pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/85 hover:bg-black border border-white/20 backdrop-blur-md text-[0.875rem] transition-all shadow-lg group max-w-[calc(100%-85px)] truncate ${
                     isYt ? "text-red-200 hover:text-white hover:border-red-500/60" : "text-pink-200 hover:text-white hover:border-pink-500/60"
                   }`}
                   title={`${selectedVideo.title} – ${platformAction}`}

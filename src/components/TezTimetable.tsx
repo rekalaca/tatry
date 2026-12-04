@@ -72,7 +72,7 @@ export default function TezTimetable() {
           <ArrowRight className="w-3.5 h-3.5 text-sky-400" />
           {currentTable.title}
         </span>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[0.875rem] text-slate-400">
           Összesen: {currentTable.trains.length} vonatpár naponta
         </span>
       </div>
@@ -115,9 +115,9 @@ export default function TezTimetable() {
                   <td
                     className={`sticky left-0 z-10 px-4 py-2.5 font-sans whitespace-nowrap border-r border-slate-800 ${
                       isPodLesom
-                        ? "bg-[#181d1e] text-amber-300 font-bold"
+                        ? "bg-amber-950/40 text-amber-300 font-bold"
                         : isNovaLesna
-                        ? "bg-[#0c1828] text-sky-200 font-semibold"
+                        ? "bg-sky-950/50 text-sky-200 font-semibold"
                         : "bg-slate-950/95 text-slate-200"
                     }`}
                   >
@@ -125,7 +125,7 @@ export default function TezTimetable() {
                       {isPodLesom && <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                       <span>{row.station}</span>
                       {isPodLesom && (
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-mono ml-1">
+                        <span className="text-[0.75rem] px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-mono ml-1">
                           Villa (900m)
                         </span>
                       )}
@@ -154,7 +154,7 @@ export default function TezTimetable() {
       </div>
 
       {/* Note about seasonal variations */}
-      <div className="mt-4 p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+      <div className="mt-4 p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-[0.875rem] text-slate-400 leading-relaxed">
         <strong className="text-slate-300">Megjegyzés a menetrendhez:</strong> A vonatok általában ütemes, óránkénti menetrend szerint indulnak.
         Egyes vonatok szezonálisan (pl. főszezoni hétvégéken vagy síidőszakban sűrítve) közlekednek, illetve karácsonykor (XII.24-25) és szilveszterkor/újévkor (XII.31-I.1)
         módosított menetrend lehet érvényben. Utazás előtt érdemes a hivatalos ZSSK oldalon (

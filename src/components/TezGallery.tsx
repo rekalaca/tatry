@@ -106,7 +106,7 @@ export default function TezGallery() {
               </div>
 
               {photo.year && (
-                <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-950/80 text-[10px] font-semibold text-sky-300 backdrop-blur-sm border border-slate-700/50">
+                <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-slate-950/80 text-[0.8125rem] font-semibold text-sky-300 backdrop-blur-sm border border-slate-700/50">
                   {photo.year}
                 </div>
               )}
@@ -121,7 +121,7 @@ export default function TezGallery() {
                   {photo.desc}
                 </p>
               </div>
-              <p className="text-[10px] text-slate-300 mt-2 font-mono truncate">
+              <p className="text-[0.8125rem] text-slate-300 mt-2 font-mono truncate">
                 Fotó: {photo.author}
               </p>
             </div>
@@ -183,7 +183,7 @@ export default function TezGallery() {
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-2">
                 {photos[activePhotoIndex].desc}
               </p>
-              <p className="text-[11px] text-slate-300 font-mono">
+              <p className="text-[0.875rem] text-slate-300 font-mono">
                 Forrás / Licenc: {photos[activePhotoIndex].author}
               </p>
             </div>

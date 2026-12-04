@@ -377,7 +377,7 @@ export default function ApartmentSection() {
 
       {/* Top Highlight Cards Strip with Interactive Links */}
       <div
-        className={`grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-12 transition-all duration-700 delay-150 ease-out transform ${
+        className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 transition-all duration-700 delay-150 ease-out transform ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 sm:translate-y-10"
         }`}
       >
@@ -395,7 +395,7 @@ export default function ApartmentSection() {
             <span>Kivételes Értékelés</span>
             <Maximize2 className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">920+ valós vélemény • Fotó 🔍</p>
+          <p className="text-[0.875rem] text-slate-400 mt-0.5">920+ valós vélemény • Fotó 🔍</p>
         </button>
 
         <button
@@ -408,7 +408,7 @@ export default function ApartmentSection() {
             <span>2 Szobás Apartman</span>
             <Maximize2 className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">2 franciaágy • Fotó 🔍</p>
+          <p className="text-[0.875rem] text-slate-400 mt-0.5">2 franciaágy • Fotó 🔍</p>
         </button>
 
         <button
@@ -424,7 +424,7 @@ export default function ApartmentSection() {
             <span>Szauna & Jacuzzi</span>
             <Maximize2 className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">Privát relaxáció • Fotó 🔍</p>
+          <p className="text-[0.875rem] text-slate-400 mt-0.5">Privát relaxáció • Fotó 🔍</p>
         </button>
 
         <button
@@ -440,7 +440,7 @@ export default function ApartmentSection() {
             <span>Pod lesom állomás</span>
             <Maximize2 className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
           </p>
-          <p className="text-[11px] text-slate-400 mt-0.5">12 perc séta • Hálózati térkép 🔍</p>
+          <p className="text-[0.875rem] text-slate-400 mt-0.5">12 perc séta • Hálózati térkép 🔍</p>
         </button>
       </div>
 
@@ -569,7 +569,7 @@ export default function ApartmentSection() {
                   </div>
                   <div>
                     <h4 className="text-sm sm:text-base font-bold text-white font-sans">{room.title}</h4>
-                    <span className="text-[11px] font-medium text-sky-400">{room.type}</span>
+                    <span className="text-[0.875rem] font-medium text-sky-400">{room.type}</span>
                   </div>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full" lang="hu">
@@ -597,7 +597,7 @@ export default function ApartmentSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {kitchenTech.map((item, idx) => (
             <div
               key={idx}
@@ -605,7 +605,7 @@ export default function ApartmentSection() {
             >
               <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mb-2" />
               <h4 className="text-xs sm:text-sm font-bold text-white mb-1 font-sans">{item.title}</h4>
-              <p className="text-[11px] text-slate-400 leading-snug">{item.desc}</p>
+              <p className="text-[0.875rem] text-slate-400 leading-snug">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -1085,7 +1085,7 @@ export default function ApartmentSection() {
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                     <span>Tátrai Elektromos Vasút (TEŽ) Térkép</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="text-[0.8125rem] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Magyar nyelvű
                     </span>
                   </h3>

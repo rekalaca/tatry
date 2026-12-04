@@ -180,7 +180,7 @@ export default function WellnessMap() {
           >
             <span>{bath.flag}</span>
             <span>{bath.name}</span>
-            <span className="text-[10px] opacity-75 font-mono">({bath.distance})</span>
+            <span className="text-[0.8125rem] opacity-75 font-mono">({bath.distance})</span>
           </button>
         ))}
       </div>
@@ -188,14 +188,14 @@ export default function WellnessMap() {
       {/* Main Grid: Interactive Map + Selected Location Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-8">
         {/* SVG Interactive Map (7 cols on large screens) */}
-        <div className="lg:col-span-7 bg-[#071322] border border-sky-500/30 rounded-2xl p-3 sm:p-4 shadow-inner relative flex flex-col justify-between overflow-hidden">
+        <div className="night-island lg:col-span-7 bg-[#071322] border border-sky-500/30 rounded-2xl p-3 sm:p-4 shadow-inner relative flex flex-col justify-between overflow-hidden">
           {/* Legend Badges at top corners */}
           <div className="flex items-center justify-between gap-2 z-10 mb-2 px-1">
-            <div className="flex items-center gap-2 text-[11px] text-slate-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-2 text-[0.875rem] text-slate-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />
               <span className="font-semibold text-amber-300">Villa Greystone</span>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
+            <div className="flex items-center gap-3 text-[0.875rem] text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
               <span className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-cyan-400" /> 4 kiemelt fürdő
               </span>
@@ -438,7 +438,7 @@ export default function WellnessMap() {
           </div>
 
           {/* Quick Route Footnote */}
-          <div className="mt-2 pt-2 border-t border-slate-800 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <div className="mt-2 pt-2 border-t border-slate-800 text-[0.875rem] text-slate-400 flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
               <Car className="w-3.5 h-3.5 text-cyan-400" />
               <span>Közvetlen hegyi utak a Magas-Tátra körül (autópályamatrica nélkül is járható)</span>
@@ -488,7 +488,7 @@ export default function WellnessMap() {
             <div className="flex items-start gap-2 text-xs text-slate-300 mb-4 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
               <MapPin className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
               <div className="leading-relaxed">
-                <strong className="text-white block text-[11px]">Pontos cím:</strong>
+                <strong className="text-white block text-[0.875rem]">Pontos cím:</strong>
                 <span>{selectedBath.address}</span>
               </div>
             </div>
@@ -525,7 +525,7 @@ export default function WellnessMap() {
 
           {/* Action Buttons: Google Maps, Waze, and Official Shop/Ticket */}
           <div className="space-y-2 pt-3 border-t border-slate-800">
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <a
                 href={getGoogleMapsDirectionsUrl(selectedBath)}
                 target="_blank"
@@ -577,13 +577,13 @@ export default function WellnessMap() {
               <span className="text-xs font-mono font-bold text-cyan-400">{bath.distance}</span>
             </div>
             <h5 className="font-bold text-white text-sm mb-1">{bath.name}</h5>
-            <div className="flex items-center gap-1 text-[11px] text-amber-300 mb-2">
+            <div className="flex items-center gap-1 text-[0.875rem] text-amber-300 mb-2">
               <Clock className="w-3 h-3" />
               <span>{bath.duration}</span>
             </div>
             <p
               lang="hu"
-              className="text-[11px] text-slate-400 leading-normal text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
+              className="text-[0.875rem] text-slate-400 leading-normal text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
             >
               {bath.route}
             </p>

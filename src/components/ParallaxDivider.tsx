@@ -69,11 +69,11 @@ export default function ParallaxDivider() {
       </div>
 
       {/* Seamless Alpine Dark Gradient Veils at Top and Bottom */}
-      <div className="absolute top-0 inset-x-0 h-20 sm:h-28 bg-gradient-to-b from-[#060c14] via-[#060c14]/70 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-24 sm:h-36 bg-gradient-to-t from-[#060c14] via-[#060c14]/80 to-transparent pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-20 sm:h-28 bg-gradient-to-b from-[var(--page-bg)] via-[color-mix(in_srgb,var(--page-bg)_70%,transparent)] to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-24 sm:h-36 bg-gradient-to-t from-[var(--page-bg)] via-[color-mix(in_srgb,var(--page-bg)_80%,transparent)] to-transparent pointer-events-none" />
 
       {/* Soft Mountain Horizon Vignette - crystal clear in the center where the peaks are */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_40%,transparent_45%,rgba(6,12,20,0.55)_100%)]" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_40%,transparent_45%,var(--vignette)_100%)]" />
 
       {/* Glowing horizon accent lines */}
       <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/35 to-transparent" />

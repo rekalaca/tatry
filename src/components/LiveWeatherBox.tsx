@@ -60,8 +60,8 @@ export default function LiveWeatherBox() {
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-sky-500/20">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.75rem] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
               Élő SHMÚ Mérés
             </span>
             <span className="text-xs text-slate-400 font-medium">
@@ -260,7 +260,7 @@ export default function LiveWeatherBox() {
       </div>
 
       {/* Footer Info Bar */}
-      <div className="relative z-10 mt-5 pt-3.5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div className="relative z-10 mt-5 pt-3.5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[0.875rem] text-slate-400">
         <div className="flex items-center gap-2">
           <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
           <span>

@@ -232,7 +232,7 @@ export default function WebcamsSection() {
             <div>
               {/* Category & Status Bar */}
               <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                <span className="text-[0.875rem] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">
                   {cam.category}
                 </span>
                 <span className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
@@ -282,13 +282,13 @@ export default function WebcamsSection() {
                 />
 
                 {/* Top-left LIVE indicator badge */}
-                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-300 flex items-center gap-1.5 shadow-md text-[10px] font-bold">
+                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-300 flex items-center gap-1.5 shadow-md text-[0.8125rem] font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   <span>ÉLŐ KÉP</span>
                 </div>
 
                 {/* Top-right Altitude badge */}
-                <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/10 text-sky-200 text-[10px] font-semibold shadow-md flex items-center gap-1">
+                <div className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/10 text-sky-200 text-[0.8125rem] font-semibold shadow-md flex items-center gap-1">
                   <ThermometerSnowflake className="w-3 h-3 text-sky-400" />
                   <span>{cam.altitude}</span>
                 </div>
@@ -367,7 +367,7 @@ export default function WebcamsSection() {
                 <div className="min-w-0">
                   <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2 truncate">
                     <span>{selectedCam.title}</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+                    <span className="text-[0.8125rem] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
                       Élő adás
                     </span>
                   </h3>

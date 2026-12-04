@@ -180,7 +180,7 @@ export default function ShoppingSection() {
                       <span className="font-normal">{store.address}</span>
                     </div>
                     {/* 2nd line: Google Térkép link */}
-                    <div className="pl-5 mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-sky-400 group-hover:text-sky-300 group-hover:underline">
+                    <div className="pl-5 mt-1 inline-flex items-center gap-1 text-[0.875rem] font-semibold text-sky-400 group-hover:text-sky-300 group-hover:underline">
                       <span>(Google Térkép)</span>
                       <ExternalLink className="w-2.5 h-2.5 opacity-80" />
                     </div>

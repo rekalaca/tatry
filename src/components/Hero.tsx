@@ -45,7 +45,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full h-screen min-h-[100dvh] flex flex-col justify-start items-center px-4 sm:px-6 lg:px-8 overflow-hidden text-center"
+      className="night-island relative w-full h-screen min-h-[100dvh] flex flex-col justify-start items-center px-4 sm:px-6 lg:px-8 overflow-hidden text-center"
     >
       {/* Background Image with Alpine Dark Veil ("fátyol") */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -56,17 +56,17 @@ export default function Hero() {
           fill
           loading="eager"
           sizes="100vw"
-          className="object-cover object-center opacity-65 select-none"
+          className="hero-photo object-cover object-center select-none"
         />
 
         {/* Color veil matching the website's deep night alpine theme, softened for high mountain visibility */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(13,30,51,0.25)_0%,rgba(6,12,20,0.50)_60%,rgba(3,7,13,0.82)_100%)]" />
+        <div className="hero-veil absolute inset-0" />
 
         {/* Soft mountain auroral light overlay */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[1000px] h-[350px] sm:h-[500px] bg-sky-500/15 rounded-full blur-[140px]" />
 
         {/* Seamless blend to the content below */}
-        <div className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-[#060c14] via-[#060c14]/60 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-36 bg-gradient-to-t from-[var(--page-bg)] via-[color-mix(in_srgb,var(--page-bg)_60%,transparent)] to-transparent" />
       </div>
 
       {/* Atmospheric gentle snowfall, exclusive to the Hero section with graceful bottom dissolve */}
@@ -98,7 +98,7 @@ export default function Hero() {
                 <span className="font-sans tabular-nums text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(56,189,248,0.5)]">
                   {mounted ? String(timeLeft.days).padStart(2, "0") : "00"}
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
+                <span className="text-[0.8125rem] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
                   nap
                 </span>
               </div>
@@ -110,7 +110,7 @@ export default function Hero() {
                 <span className="font-sans tabular-nums text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(56,189,248,0.5)]">
                   {mounted ? String(timeLeft.hours).padStart(2, "0") : "00"}
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
+                <span className="text-[0.8125rem] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
                   óra
                 </span>
               </div>
@@ -122,7 +122,7 @@ export default function Hero() {
                 <span className="font-sans tabular-nums text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-[0_2px_12px_rgba(56,189,248,0.5)]">
                   {mounted ? String(timeLeft.minutes).padStart(2, "0") : "00"}
                 </span>
-                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
+                <span className="text-[0.8125rem] sm:text-xs font-semibold uppercase tracking-widest text-sky-200/80 mt-1">
                   perc
                 </span>
               </div>

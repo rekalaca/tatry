@@ -92,7 +92,7 @@ export default function Footer() {
           <ArrowUp className="w-4 h-4" />
         </button>
 
-        <div className="pt-6 border-t border-slate-900 w-full max-w-md text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+        <div className="pt-6 border-t border-slate-900 w-full max-w-md text-[0.875rem] text-slate-400 flex items-center justify-center gap-1.5">
           <span>Készítette szeretettel a családnak:</span>
           <a
             href="https://rekalaca-webdesign.hu"

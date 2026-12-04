@@ -237,7 +237,7 @@ export default function KozlekedesPage() {
                 <span className="text-sm sm:text-base font-bold text-white group-hover:text-sky-300 transition-colors block">
                   Útinformáció & Térkép
                 </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">Élő útviszonyok & hókotrók</span>
+                <span className="text-[0.875rem] text-slate-400 block mt-0.5">Élő útviszonyok & hókotrók</span>
               </div>
             </div>
             <div className="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 group-hover:border-sky-400/50 group-hover:bg-sky-500/20 flex items-center justify-center text-slate-400 group-hover:text-sky-300 transition-all shrink-0 ml-2">
@@ -257,7 +257,7 @@ export default function KozlekedesPage() {
                 <span className="text-sm sm:text-base font-bold text-white group-hover:text-sky-300 transition-colors block">
                   Élő Vonattérkép
                 </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">Mozgó járatok & idővonal</span>
+                <span className="text-[0.875rem] text-slate-400 block mt-0.5">Mozgó járatok & idővonal</span>
               </div>
             </div>
             <div className="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 group-hover:border-sky-400/50 group-hover:bg-sky-500/20 flex items-center justify-center text-slate-400 group-hover:text-sky-300 transition-all shrink-0 ml-2">
@@ -277,7 +277,7 @@ export default function KozlekedesPage() {
                 <span className="text-sm sm:text-base font-bold text-white group-hover:text-amber-300 transition-colors block">
                   183 & 184 Menetrend
                 </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">Poprád, Smokovec, Csorba-tó</span>
+                <span className="text-[0.875rem] text-slate-400 block mt-0.5">Poprád, Smokovec, Csorba-tó</span>
               </div>
             </div>
             <div className="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 group-hover:border-amber-400/50 group-hover:bg-amber-500/20 flex items-center justify-center text-slate-400 group-hover:text-amber-300 transition-all shrink-0 ml-2">
@@ -297,7 +297,7 @@ export default function KozlekedesPage() {
                 <span className="text-sm sm:text-base font-bold text-white group-hover:text-emerald-300 transition-colors block">
                   Jegyárak & Vásárlás
                 </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">24h bérlet & mobilapp</span>
+                <span className="text-[0.875rem] text-slate-400 block mt-0.5">24h bérlet & mobilapp</span>
               </div>
             </div>
             <div className="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 group-hover:border-emerald-400/50 group-hover:bg-emerald-500/20 flex items-center justify-center text-slate-400 group-hover:text-emerald-300 transition-all shrink-0 ml-2">
@@ -317,7 +317,7 @@ export default function KozlekedesPage() {
                 <span className="text-sm sm:text-base font-bold text-white group-hover:text-rose-300 transition-colors block">
                   Autós Szabályok
                 </span>
-                <span className="text-[11px] text-slate-400 block mt-0.5">e-Matrica & KRESZ</span>
+                <span className="text-[0.875rem] text-slate-400 block mt-0.5">e-Matrica & KRESZ</span>
               </div>
             </div>
             <div className="w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 group-hover:border-rose-400/50 group-hover:bg-rose-500/20 flex items-center justify-center text-slate-400 group-hover:text-rose-300 transition-all shrink-0 ml-2">
@@ -355,7 +355,7 @@ export default function KozlekedesPage() {
           <div className="overflow-x-auto -mx-2 sm:mx-0">
             <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-800 text-slate-400 uppercase text-[11px] tracking-wider">
+                <tr className="border-b border-slate-800 text-slate-400 uppercase text-[0.875rem] tracking-wider">
                   <th className="py-3 px-3.5 font-semibold">Úti cél / Megálló</th>
                   <th className="py-3 px-3.5 font-semibold">Távolság</th>
                   <th className="py-3 px-3.5 font-semibold">Elérési Mód & Menetidő</th>
@@ -435,7 +435,7 @@ export default function KozlekedesPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-[0.8125rem] font-bold px-2 py-0.5 rounded-full ${
                         t.highlight
                           ? "bg-amber-400 text-slate-950 font-black"
                           : "bg-slate-800 text-slate-300"
@@ -615,12 +615,12 @@ export default function KozlekedesPage() {
                 <div key={idx} className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 flex flex-col justify-between">
                   <div>
                     <h4 className="font-bold text-white text-sm mb-1">{tip.location}</h4>
-                    <span className="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[11px] mb-2">
+                    <span className="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[0.875rem] mb-2">
                       {tip.price}
                     </span>
                     <p className="text-slate-400 leading-relaxed mb-3">{tip.desc}</p>
                   </div>
-                  <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-200 text-[11px] font-medium">
+                  <div className="p-2 rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-200 text-[0.875rem] font-medium">
                     {tip.alt}
                   </div>
                 </div>
@@ -655,12 +655,12 @@ export default function KozlekedesPage() {
               <PhoneCall className="w-4 h-4 text-emerald-400" />
               <span>Fontos Szlovákiai Segélyhívó Számok</span>
             </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-center mb-4">
               {emergencyNumbers.map((em, idx) => (
                 <div key={idx} className="p-3 rounded-xl bg-slate-900 border border-slate-800/80">
                   <span className="text-2xl font-black text-amber-400 font-mono block">{em.num}</span>
                   <span className="text-xs font-bold text-white block mt-0.5">{em.name}</span>
-                  <span className="text-[10px] text-slate-400 block">{em.desc}</span>
+                  <span className="text-[0.8125rem] text-slate-400 block">{em.desc}</span>
                 </div>
               ))}
             </div>

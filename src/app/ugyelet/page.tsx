@@ -219,7 +219,7 @@ export default function UgyeletPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900/80 border border-white/10 text-slate-200">
+                    <span className="text-[0.875rem] font-bold px-2.5 py-0.5 rounded-full bg-slate-900/80 border border-white/10 text-slate-200">
                       {item.badge}
                     </span>
                     <PhoneCall className="w-4 h-4 text-slate-400" />
@@ -360,7 +360,7 @@ export default function UgyeletPage() {
                   <span className="text-xs sm:text-sm font-bold block drop-shadow-md">
                     Nemocnica Poprad, a.s. – Központi épület és sürgősségi fogadótér
                   </span>
-                  <span className="text-[11px] text-sky-200/90 font-mono">
+                  <span className="text-[0.875rem] text-sky-200/90 font-mono">
                     Banícka 803/28, Poprad • 12–15 perc a Villa Greystone-tól
                   </span>
                 </div>
@@ -418,10 +418,10 @@ export default function UgyeletPage() {
                           </div>
                         </div>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                          <span className="text-[0.875rem] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">
                             Díj: {svc.fee}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${svc.badgeClass}`}>
+                          <span className={`text-[0.8125rem] font-bold px-2 py-0.5 rounded-full border ${svc.badgeClass}`}>
                             {svc.timeHighlight}
                           </span>
                         </div>
@@ -565,7 +565,7 @@ export default function UgyeletPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs">
                         <span className="font-semibold text-white drop-shadow">Starý Smokovec 24 (PRIMO)</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-[10px] shadow">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-[0.8125rem] shadow">
                           Minden nap nyitva
                         </span>
                       </div>
@@ -580,7 +580,7 @@ export default function UgyeletPage() {
                         <h4 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
                           Lekáreň Dr. Max – Starý Smokovec (Ótátrafüred)
                         </h4>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span className="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                           Hétvégén is egész nap nyitva!
                         </span>
                       </div>
@@ -647,7 +647,7 @@ export default function UgyeletPage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                       <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs">
                         <span className="font-semibold text-white drop-shadow">Štrbské Pleso (Limbová 10)</span>
-                        <span className="px-2 py-0.5 rounded-full bg-sky-500/80 text-white font-bold text-[10px] shadow">
+                        <span className="px-2 py-0.5 rounded-full bg-sky-500/80 text-white font-bold text-[0.8125rem] shadow">
                           H – Szo: 8:00 – 16:30
                         </span>
                       </div>
@@ -662,7 +662,7 @@ export default function UgyeletPage() {
                         <h4 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
                           Tatranská lekáreň – Štrbské Pleso (Csorba-tó)
                         </h4>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        <span className="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
                           Hétfő – Szombat: 8:00 – 16:30
                         </span>
                       </div>
@@ -737,7 +737,7 @@ export default function UgyeletPage() {
                           <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
                             {pharmacy.name}
                           </h4>
-                          <span className="text-[10px] text-sky-300 font-medium">
+                          <span className="text-[0.8125rem] text-sky-300 font-medium">
                             {pharmacy.mall}
                           </span>
                         </div>
@@ -803,7 +803,7 @@ export default function UgyeletPage() {
                     </div>
                     <p
                       lang="hu"
-                      className="text-[11px] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
+                      className="text-[0.875rem] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
                     >
                       A Poprádi járás hivatalos megyei ügyeletes patikabeosztása és éjszakai gyógyszertári szolgálati rendje.
                     </p>
@@ -829,7 +829,7 @@ export default function UgyeletPage() {
                     </div>
                     <p
                       lang="hu"
-                      className="text-[11px] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
+                      className="text-[0.875rem] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
                     >
                       Élő patikakereső portál, amely valós időben mutatja a környékeden éppen nyitva tartó összes gyógyszertárat.
                     </p>
@@ -855,7 +855,7 @@ export default function UgyeletPage() {
                     </div>
                     <p
                       lang="hu"
-                      className="text-[11px] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
+                      className="text-[0.875rem] text-slate-300 leading-relaxed text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
                     >
                       A Poprádi Kórház hivatalos felnőtt és gyermek háziorvosi ügyeleti, valamint gyógyszertári tájékoztatója.
                     </p>
@@ -898,7 +898,7 @@ export default function UgyeletPage() {
                   </div>
                   <div
                     lang="hu"
-                    className="text-[11px] text-slate-400 leading-tight text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
+                    className="text-[0.875rem] text-slate-400 leading-tight text-justify [text-align:justify] [text-justify:inter-word] hyphens-auto [hyphens:auto] [-webkit-hyphens:auto] w-full"
                   >
                     {term.tip}
                   </div>

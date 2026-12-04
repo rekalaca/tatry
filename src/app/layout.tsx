@@ -10,7 +10,7 @@ const montserrat = Montserrat({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#060c14",
+  themeColor: "#eef3f8",
 };
 
 export const metadata: Metadata = {
@@ -67,13 +67,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hu" className="scroll-smooth" data-scroll-behavior="smooth">
+    <html lang="hu" className="scroll-smooth" data-scroll-behavior="smooth" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* Téma (nappal / alkony / éjszaka) beállítása még az első kirajzolás előtt, hogy ne villanjon */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("tatra-theme");if(t!=="light"&&t!=="dusk"&&t!=="dark"){t="light";}document.documentElement.setAttribute("data-theme",t);var c={light:"#eef3f8",dusk:"#170e2a",dark:"#060c14"}[t];var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",c);}}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
       </head>
-      <body className={`${montserrat.variable} min-h-screen flex flex-col bg-[#060c14] text-slate-100 antialiased selection:bg-sky-500 selection:text-white`}>
+      <body className={`${montserrat.variable} min-h-screen flex flex-col text-slate-100 antialiased selection:bg-sky-500 selection:text-white`}>
         <AutoRefreshOnUpdate />
         {children}
       </body>

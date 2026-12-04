@@ -201,7 +201,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-amber-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-amber-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-amber-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-amber-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-amber-500/30">
                     Koliba Tatry
                   </span>
                 </div>
@@ -403,7 +403,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-emerald-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-emerald-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-emerald-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-emerald-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-emerald-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-emerald-500/30">
                     Koliba Kamzík
                   </span>
                 </div>
@@ -566,7 +566,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-purple-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-purple-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-purple-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-purple-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-purple-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-purple-500/30">
                     Humno Tatry
                   </span>
                 </div>
@@ -729,7 +729,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-orange-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-orange-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-orange-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-orange-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-orange-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-orange-500/30">
                     Koliba Restaurant
                   </span>
                 </div>
@@ -891,7 +891,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-rose-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-rose-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-rose-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-rose-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-rose-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-rose-500/30">
                     Manuel Caffé
                   </span>
                 </div>
@@ -1054,7 +1054,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-rose-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-rose-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-rose-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-rose-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-rose-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-rose-500/30">
                     La Primavera
                   </span>
                 </div>
@@ -1238,7 +1238,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-amber-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-amber-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-amber-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-amber-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-amber-500/30">
                     Dobré Časy
                   </span>
                 </div>
@@ -1398,7 +1398,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                   <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 backdrop-blur-sm text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200 border border-teal-500/30 shadow-md">
                     <ZoomIn className="w-3.5 h-3.5 text-teal-300" />
                   </div>
-                  <span className="absolute bottom-2 left-2 text-[10px] font-semibold tracking-wide text-teal-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-teal-500/30">
+                  <span className="absolute bottom-2 left-2 text-[0.8125rem] font-semibold tracking-wide text-teal-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md border border-teal-500/30">
                     La Famiglia
                   </span>
                 </div>
@@ -1523,7 +1523,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
             key={idx}
             className="glass-panel p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-800 hover:border-amber-400/40 transition-all hover:-translate-y-1"
           >
-            <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border mb-3 inline-block ${dish.badge}`}>
+            <span className={`text-[0.875rem] font-semibold px-2.5 py-0.5 rounded-full border mb-3 inline-block ${dish.badge}`}>
               {dish.tag}
             </span>
             <h4 className="text-base sm:text-lg font-bold text-white mb-0.5">{dish.name}</h4>
@@ -1634,7 +1634,7 @@ export default function DiningSection({ isSubpage = false }: { isSubpage?: boole
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent p-4 sm:p-5 flex items-end justify-between">
                   <div>
-                    <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider block mb-1">
+                    <span className="text-[0.875rem] font-semibold text-amber-400 uppercase tracking-wider block mb-1">
                       Gasztronómia • Kiemelt Fotó
                     </span>
                     <h4 className="text-lg sm:text-2xl font-extrabold text-white drop-shadow-md">

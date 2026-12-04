@@ -290,7 +290,7 @@ export default function TezLiveMap() {
           }}
           className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-sky-400"
         />
-        <div className="flex justify-between text-[10px] text-slate-300 mt-1 font-mono">
+        <div className="flex justify-between text-[0.8125rem] text-slate-300 mt-1 font-mono">
           <span>04:00 (Első járatok)</span>
           <span>12:00 (Dél)</span>
           <span>18:00 (Délután)</span>
@@ -299,9 +299,9 @@ export default function TezLiveMap() {
       </div>
 
       {/* Live Stats KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pályán lévő vonatok</span>
+          <span className="text-[0.875rem] font-medium text-slate-400 uppercase tracking-wider">Pályán lévő vonatok</span>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl sm:text-3xl font-extrabold text-white">{activeTrains.length}</span>
             <span className="text-xs text-emerald-400 font-semibold">aktív szerelvény</span>
@@ -309,39 +309,39 @@ export default function TezLiveMap() {
         </div>
 
         <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Indulás Poprádról</span>
+          <span className="text-[0.875rem] font-medium text-slate-400 uppercase tracking-wider">Indulás Poprádról</span>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-xl sm:text-2xl font-black text-amber-400 font-mono">{nextFromPoprad}</span>
-            <span className="text-[10px] text-slate-300">következő</span>
+            <span className="text-[0.8125rem] text-slate-300">következő</span>
           </div>
         </div>
 
         <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
-          <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Indulás Csorbatóról</span>
+          <span className="text-[0.875rem] font-medium text-slate-400 uppercase tracking-wider">Indulás Csorbatóról</span>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-xl sm:text-2xl font-black text-sky-400 font-mono">{nextFromStrbske}</span>
-            <span className="text-[10px] text-slate-300">következő</span>
+            <span className="text-[0.8125rem] text-slate-300">következő</span>
           </div>
         </div>
 
         {/* Highlight for Villa Greystone: Pod lesom station */}
         <div className="bg-gradient-to-br from-sky-950/60 to-slate-950/90 p-3.5 rounded-2xl border border-sky-400/40 flex flex-col justify-between relative shadow-lg shadow-sky-500/10">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1">
+            <span className="text-[0.875rem] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5 text-amber-400" />
               Pod lesom (900m)
             </span>
-            <span className="text-[9px] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded font-semibold">
+            <span className="text-[0.75rem] bg-sky-500/20 text-sky-200 px-1.5 py-0.5 rounded font-semibold">
               Szállásunk mellett
             </span>
           </div>
           <div className="mt-1 flex items-center justify-between text-xs font-mono">
             <div>
-              <span className="text-slate-300 text-[10px] block font-sans">➔ Hegyek / Smokovec:</span>
+              <span className="text-slate-300 text-[0.8125rem] block font-sans">➔ Hegyek / Smokovec:</span>
               <span className="text-sm font-bold text-emerald-400">{nextFromPodLesomSmokovec}</span>
             </div>
             <div className="text-right">
-              <span className="text-slate-300 text-[10px] block font-sans">➔ Völgy / Poprad:</span>
+              <span className="text-slate-300 text-[0.8125rem] block font-sans">➔ Völgy / Poprad:</span>
               <span className="text-sm font-bold text-amber-400">{nextFromPodLesomPoprad}</span>
             </div>
           </div>
@@ -369,7 +369,7 @@ export default function TezLiveMap() {
       </div>
 
       {/* SVG Canvas Map */}
-      <div className="relative w-full overflow-x-auto rounded-2xl bg-[#08121e] border border-sky-500/20 shadow-inner p-2 sm:p-4">
+      <div className="night-island relative w-full overflow-x-auto rounded-2xl bg-[#08121e] border border-sky-500/20 shadow-inner p-2 sm:p-4">
         <div className="min-w-[800px] lg:min-w-0">
           <svg
             id="tez-route-svg"
@@ -666,7 +666,7 @@ export default function TezLiveMap() {
                   {selectedTrain.dep} – {selectedTrain.arr}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 pt-1">
+              <p className="text-[0.875rem] text-slate-400 pt-1">
                 Kattints a térképen bármelyik mozgó vonatkörre további szerelvények adatainak megtekintéséhez!
               </p>
             </div>

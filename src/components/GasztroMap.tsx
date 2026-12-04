@@ -280,7 +280,7 @@ export default function GasztroMap() {
       {/* Main Map Area: SVG Canvas + Active Card Grid */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* SVG Map (7 Cols on desktop) */}
-        <div className="lg:col-span-7 bg-slate-950/90 rounded-xl sm:rounded-2xl border border-white p-2 sm:p-4 shadow-xl overflow-hidden relative">
+        <div className="night-island lg:col-span-7 bg-slate-950/90 rounded-xl sm:rounded-2xl border border-white p-2 sm:p-4 shadow-xl overflow-hidden relative">
           <div className="relative w-full aspect-[860/620] select-none">
             <svg
               viewBox="0 0 860 620"
@@ -639,7 +639,7 @@ export default function GasztroMap() {
           <div className="bg-slate-950/80 rounded-xl sm:rounded-2xl border border-slate-800 p-3 sm:p-4">
             <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center justify-between">
               <span>Gyors távolságlista a villától</span>
-              <span className="text-[11px] text-amber-400 font-semibold">8 étterem</span>
+              <span className="text-[0.875rem] text-amber-400 font-semibold">8 étterem</span>
             </h5>
             <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
               {filteredRestaurants.map((rest) => {
@@ -662,7 +662,7 @@ export default function GasztroMap() {
                       />
                       <span className="truncate">{rest.name}</span>
                     </div>
-                    <span className="shrink-0 text-amber-300 font-bold text-[11px]">
+                    <span className="shrink-0 text-amber-300 font-bold text-[0.875rem]">
                       {rest.distanceText}
                     </span>
                   </button>

@@ -99,11 +99,11 @@ export default function TezOverviewSection() {
           <div className="absolute bottom-3 left-3 right-3 text-xs text-white">
             <p className="font-bold flex items-center gap-1.5">
               <span>Környezetbarát hegyi utazás</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200 border border-sky-400/40">
+              <span className="text-[0.8125rem] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200 border border-sky-400/40">
                 Nagyítás 🔍
               </span>
             </p>
-            <p className="text-[11px] text-slate-300">Nincs hóláncozás, nincs parkolási díj!</p>
+            <p className="text-[0.875rem] text-slate-300">Nincs hóláncozás, nincs parkolási díj!</p>
           </div>
         </div>
       </div>

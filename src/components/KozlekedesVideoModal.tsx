@@ -139,7 +139,7 @@ export default function KozlekedesVideoModal() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#060c14] flex items-center justify-center p-3 sm:p-6 transition-opacity duration-1000 ease-in-out ${
+      className={`night-island fixed inset-0 z-[100] bg-[#060c14] flex items-center justify-center p-3 sm:p-6 transition-opacity duration-1000 ease-in-out ${
         isRevealingPage ? "opacity-0 pointer-events-none" : "opacity-100 animate-modal-backdrop"
       }`}
       onClick={handleClose}
@@ -171,7 +171,7 @@ export default function KozlekedesVideoModal() {
           href="https://www.instagram.com/reels/DCt_kMFNFzg/"
           target="_blank"
           rel="noopener noreferrer"
-          className={`absolute top-3 left-3 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black/90 border border-white/20 hover:border-sky-400/60 backdrop-blur-md text-[11px] text-sky-200 hover:text-white transition-all shadow-lg group ${
+          className={`absolute top-3 left-3 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black/90 border border-white/20 hover:border-sky-400/60 backdrop-blur-md text-[0.875rem] text-sky-200 hover:text-white transition-all shadow-lg group ${
             isFadingToBlack ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
           title="Megnyitás Instagramon (@liptovsky_mlyn • Tatranská Električka)"
