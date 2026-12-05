@@ -188,7 +188,7 @@ const programs: Program[] = [
     linkText: "Gopass Tatras Tower belépőjegy & infók",
     isTicketLink: true,
     videoUrl: "https://www.instagram.com/reel/DbwJh3BMrB7/?hvrq=MWZidmIyNmk3dTg0ZQ%3D%3D",
-    localVideo: "/videos/tatras-tower.mp4",
+    localVideo: "/videos/tatras-tower.mp4?v=2",
   },
   {
     id: "strbske-pleso-solisko-libego",
@@ -347,6 +347,24 @@ const programs: Program[] = [
   }
 ];
 
+function renderMobileFormattedTitle(text: string): React.ReactNode {
+  const parts = text
+    .split(/(\s*&\s*|\([^)]+\))/g)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length <= 1) {
+    return text;
+  }
+
+  return parts.map((part, idx) => (
+    <React.Fragment key={idx}>
+      {idx > 0 && <span className="hidden sm:inline"> </span>}
+      <span className="block sm:inline">{part}</span>
+    </React.Fragment>
+  ));
+}
+
 function getEmbedUrl(rawUrl: string): string {
   // Instagram reel / post / reels
   const igMatch = rawUrl.match(/instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/);
@@ -465,9 +483,10 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
     <section id="programok" className={`${isSubpage ? "pt-2 pb-16" : "py-20"} px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto`}>
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-          Téli Programok &{" "}
-          <span className="bg-gradient-to-r from-sky-400 to-amber-300 bg-clip-text text-transparent">
+        <h2 className="text-[1.65rem] sm:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+          <span className="block sm:inline">Téli Programok</span>
+          <span className="block sm:inline sm:mx-2 text-sky-400">&amp;</span>
+          <span className="block sm:inline bg-gradient-to-r from-sky-400 to-amber-300 bg-clip-text text-transparent">
             Kirándulások
           </span>
         </h2>
@@ -492,7 +511,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight">
+            <h3 className="text-xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight text-center sm:text-left">
               Kényelmes utazás a Csorba-tóhoz és a Tátra csodáihoz
             </h3>
 
@@ -646,8 +665,8 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
             >
               {/* Region Header */}
               <div className="w-full mb-6 pb-4 border-b border-white/10">
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight w-full mb-2">
-                  {region.name}
+                <h3 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight w-full mb-2 text-center sm:text-left leading-snug">
+                  {renderMobileFormattedTitle(region.name)}
                 </h3>
                 <p
                   lang="hu"
@@ -669,19 +688,19 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
                     className="glass-panel p-5 sm:p-6 rounded-2xl border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between group hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40 bg-slate-950/70"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-3 mb-3">
-                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${program.badgeColor}`}>
+                      <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-2 sm:gap-3 mb-3 text-center sm:text-left">
+                        <span className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full border text-center ${program.badgeColor}`}>
                           {program.categoryLabel}
                         </span>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                          <Clock className="w-3.5 h-3.5 text-sky-400" />
+                        <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400 text-center">
+                          <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                           <span>{program.duration}</span>
                         </div>
                       </div>
 
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <h4 className="text-lg sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors">
-                          {program.title}
+                      <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-3 mb-2">
+                        <h4 className="text-base sm:text-xl font-bold text-white group-hover:text-sky-300 transition-colors text-center sm:text-left leading-snug w-full sm:w-auto">
+                          {renderMobileFormattedTitle(program.title)}
                         </h4>
                         {program.logo && (
                           <div className="bg-white p-2 rounded-xl shadow-md border border-slate-200 shrink-0 flex items-center justify-center min-w-[90px] sm:min-w-[105px] h-12">
@@ -739,14 +758,14 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
 
                     {/* Bottom Actions */}
                     {(program.link || program.secondaryLink || program.videoUrl) && (
-                      <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                      <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-start gap-2.5">
                         {program.videoUrl && (() => {
                           const isYt = program.videoUrl.includes("youtube.com") || program.videoUrl.includes("youtu.be");
                           return (
                             <button
                               type="button"
                               onClick={() => setSelectedVideo({ url: program.videoUrl!, title: program.title, localVideo: program.localVideo })}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                              className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                                 isYt
                                   ? "bg-gradient-to-r from-red-500/25 via-rose-500/25 to-amber-500/25 hover:from-red-500/40 hover:via-rose-500/40 hover:to-amber-500/40 text-red-200 hover:text-white border-red-500/50 hover:border-red-400 animate-video-pulse-yt"
                                   : "bg-gradient-to-r from-pink-500/25 via-rose-500/25 to-purple-500/25 hover:from-pink-500/40 hover:via-rose-500/40 hover:to-purple-500/40 text-pink-200 hover:text-white border-pink-500/50 hover:border-pink-400 animate-video-pulse-ig"
@@ -763,7 +782,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
                             href={program.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-all ${
+                            className={`inline-flex items-center justify-center text-center gap-1.5 text-xs font-semibold transition-all ${
                               program.isTicketLink
                                 ? "px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 shadow-sm"
                                 : "text-sky-400 hover:text-sky-200"
@@ -779,7 +798,7 @@ export default function ProgramsSection({ isSubpage = false }: { isSubpage?: boo
                             href={program.secondaryLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 transition-all shadow-sm"
+                            className="inline-flex items-center justify-center text-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 hover:text-amber-100 border border-amber-500/35 transition-all shadow-sm"
                           >
                             <Ticket className="w-3.5 h-3.5 shrink-0" />
                             <span>{program.secondaryLinkText || "Jegyvásárlás"}</span>
